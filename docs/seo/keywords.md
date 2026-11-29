@@ -218,13 +218,14 @@ Prácticamente no hay datos: en Alicante, 60 búsquedas al mes entre todas. Solo
 | `/como-lo-hacemos/` (M2.3) | limpieza profunda aire acondicionado | cómo se limpia un aire acondicionado por dentro (PAA) · limpieza split | Limpieza profunda de split: cómo lo hacemos | Así limpiamos tu split, paso a paso |
 | `/negocios/` (M2.4) | limpieza aire acondicionado negocios | oficinas · restaurante · local comercial · hotel | Limpieza de aire acondicionado para negocios y empresas (sin «Benidorm»: solo va en el title de `/benidorm/`) | Limpieza de aire acondicionado para negocios |
 | `/apartamentos-turisticos/` (M2.9, #45) | limpieza aire acondicionado apartamento turístico | alquiler vacacional · entre temporadas · varios pisos | Limpieza de aire acondicionado en apartamentos turísticos | Aire acondicionado limpio para tu apartamento turístico |
-| `/en/` (M4.1) | air conditioning cleaning benidorm | aircon cleaning · air con cleaning · Costa Blanca · Altea, Calpe | Air conditioning cleaning in Benidorm · Ti&Di | Air conditioning cleaning in Benidorm and nearby |
+| `/en/benidorm/` (M4.1) | air conditioning cleaning benidorm | aircon cleaning · air con cleaning · Costa Blanca · Altea, Calpe | Air conditioning cleaning in Benidorm · Ti&Di | Air conditioning cleaning in Benidorm and nearby |
+| `/en/` (M4.1) | air conditioning cleaning | deep cleaning · split unit · holiday homes · «we speak English» | Air conditioning deep cleaning · Limpiamos tu aire | We clean your air conditioning from the inside |
 | Guías (M7.1) | aire acondicionado huele mal | huele a humedad · moho · gotea · limpiar filtros (guía DIY + «cuándo llamar») | — | — |
 | *(ninguna)* | limpieza conductos | Se menciona en «qué no incluye» de `/precios/` | — | — |
 
 «Mantenimiento» no va en titles, H1 ni descripciones: Ti&Di no hace mantenimiento (ni gas ni reparaciones). Como mucho, se nombra para aclarar la diferencia («no es un mantenimiento: no revisamos el gas ni reparamos»).
 
-Reglas contra la canibalización: «Benidorm» solo en el title de `/benidorm/` (la home lo nombra en el texto, no en title ni H1). El precio va en `/precios/`; las demás páginas enseñan solo el «desde» y enlazan allí.
+Reglas contra la canibalización: «Benidorm» solo en el title de `/benidorm/` (la home lo nombra en el texto, no en title ni H1). En inglés, igual: la búsqueda con Benidorm va a `/en/benidorm/`, equivalente de `/benidorm/`, y no a `/en/` (M4.1, 29-11-2026). El precio va en `/precios/`; las demás páginas enseñan solo el «desde» y enlazan allí.
 
 ## 6. Decisiones abiertas
 

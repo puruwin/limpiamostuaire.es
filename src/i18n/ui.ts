@@ -17,7 +17,7 @@ const es = {
   "notFound.home": "Ir al inicio",
   "schema.serviceType": "Limpieza de aire acondicionado",
   "schema.offerCatalog": "Tarifa de limpieza de splits",
-  "schema.paymentAccepted": "Efectivo, Bizum",
+  "schema.paymentAccepted": "Efectivo, Bizum, transferencia bancaria",
 
   "nav.label": "Menú principal",
   "nav.open": "Abrir el menú",
@@ -234,7 +234,7 @@ const en = {
   "notFound.home": "Go to the home page",
   "schema.serviceType": "Air conditioner cleaning",
   "schema.offerCatalog": "Split unit cleaning prices",
-  "schema.paymentAccepted": "Cash, Bizum",
+  "schema.paymentAccepted": "Cash, Bizum, bank transfer",
 
   "nav.label": "Main menu",
   "nav.open": "Open menu",
