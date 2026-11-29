@@ -24,7 +24,7 @@ Nombre, categoría y zonas tienen que estar cerrados **antes** de pulsar «Verif
 
 ## Descripción (733/750 caracteres)
 
-> En Ti&Di somos Tamar y David, un matrimonio con base en Benidorm que se dedica a la limpieza en profundidad de aires acondicionados para viviendas y negocios. No nos quedamos en el filtro: desmontamos el split, protegemos la pared y los muebles y lavamos a presión la batería y la turbina con una funda que recoge el agua sucia. Al terminar te enviamos fotos del antes y el después y dejamos la zona limpia. Cada equipo lleva unos 60 minutos. Trabajamos en Benidorm, Finestrat, La Vila Joiosa, La Nucía, Polop, Callosa d'en Sarrià, Calp, L'Alfàs del Pi y Altea, de lunes a viernes de 8:00 a 20:00. Te atendemos en español, inglés y valenciano. Pago con Bizum o en efectivo. Pídenos presupuesto por WhatsApp con una foto de tu equipo.
+> En Ti&Di somos Tamar y David, un matrimonio con base en Benidorm que se dedica a la limpieza en profundidad de aires acondicionados para viviendas y negocios. No nos quedamos en el filtro: desmontamos el split, protegemos la pared y los muebles y lavamos a presión la batería y la turbina con una funda que recoge el agua sucia. Al terminar te enviamos fotos del antes y el después y dejamos la zona limpia. Cada equipo lleva unos 60 minutos. Trabajamos en Benidorm, Finestrat, La Vila Joiosa, La Nucía, Polop, Callosa d'en Sarrià, Calp, L'Alfàs del Pi y Altea, de lunes a viernes de 8:00 a 20:00. Te atendemos en español, inglés y valenciano. Pago con Bizum, transferencia o en efectivo. Pídenos presupuesto por WhatsApp con una foto de tu equipo.
 
 La descripción no lleva precios, enlaces ni teléfono, porque Google lo desaconseja. Los precios van en *Servicios*.
 
