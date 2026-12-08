@@ -38,6 +38,7 @@ jobs:
       - run: npm run check:robots
       - run: npm run check:csp
       - run: npm run check:seo
+      - run: npm run check:i18n
       - run: npm run check:claims
       - run: npm run check:contact
       # Cabeceras, caché y redirecciones de deploy/Caddyfile, con Caddy real.
