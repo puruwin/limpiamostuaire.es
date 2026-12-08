@@ -11,24 +11,25 @@ Sitio estático en español e inglés hecho con [Astro](https://astro.build), Ty
 
 ## Comandos
 
-| Comando                 | Qué hace                                                           |
-| ----------------------- | ------------------------------------------------------------------ |
-| `npm ci`                | Instala las dependencias exactas de `package-lock.json`            |
-| `npm run dev`           | Servidor de desarrollo en `http://localhost:4321/`                 |
-| `npm run dev:api`       | Endpoint del formulario (`server/`) en `http://127.0.0.1:4311/`    |
-| `npm run build`         | Genera el sitio estático en `dist/`                                |
-| `npm run preview`       | Sirve `dist/` en local para revisarlo                              |
-| `npm run check`         | Tipos de Astro y TypeScript (`astro check`), claves de `ui.ts`     |
-| `npm test`              | Tests con `node --test` (`src/` y `server/`)                       |
-| `npm run check:robots`  | Meta robots de `dist/` y `robots.txt` según `SITE_ENV`             |
-| `npm run check:csp`     | CSP de cada página de `dist/`: hashes, sin `unsafe-inline`         |
-| `npm run check:caddy`   | `deploy/Caddyfile` con Caddy real: cabeceras, caché, 301 y 404     |
-| `npm run check:seo`     | SEO de `dist/`: H1, title, canonical, hreflang, JSON-LD y sitemap  |
-| `npm run check:claims`  | Sin desinfección ni claims biocidas (ROESB) ni fotos hechas con IA |
-| `npm run check:contact` | Teléfono y WhatsApp de cada página: número, saludo y sitios        |
-| `npm run lint`          | ESLint (TypeScript, Astro y accesibilidad)                         |
-| `npm run format`        | Formatea con Prettier (incluye el orden de clases de Tailwind)     |
-| `npm run format:check`  | Comprueba el formato sin tocar ficheros                            |
+| Comando                 | Qué hace                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| `npm ci`                | Instala las dependencias exactas de `package-lock.json`                         |
+| `npm run dev`           | Servidor de desarrollo en `http://localhost:4321/`                              |
+| `npm run dev:api`       | Endpoint del formulario (`server/`) en `http://127.0.0.1:4311/`                 |
+| `npm run build`         | Genera el sitio estático en `dist/`                                             |
+| `npm run preview`       | Sirve `dist/` en local para revisarlo                                           |
+| `npm run check`         | Tipos de Astro y TypeScript (`astro check`), claves de `ui.ts`                  |
+| `npm test`              | Tests con `node --test` (`src/` y `server/`)                                    |
+| `npm run check:robots`  | Meta robots de `dist/` y `robots.txt` según `SITE_ENV`                          |
+| `npm run check:csp`     | CSP de cada página de `dist/`: hashes, sin `unsafe-inline`                      |
+| `npm run check:caddy`   | `deploy/Caddyfile` con Caddy real: cabeceras, caché, 301 y 404                  |
+| `npm run check:seo`     | SEO de `dist/`: H1, title, canonical, hreflang, JSON-LD y sitemap               |
+| `npm run check:i18n`    | Idioma de `dist/`: selector a la página equivalente, sin textos del otro idioma |
+| `npm run check:claims`  | Sin desinfección ni claims biocidas (ROESB) ni fotos hechas con IA              |
+| `npm run check:contact` | Teléfono y WhatsApp de cada página: número, saludo y sitios                     |
+| `npm run lint`          | ESLint (TypeScript, Astro y accesibilidad)                                      |
+| `npm run format`        | Formatea con Prettier (incluye el orden de clases de Tailwind)                  |
+| `npm run format:check`  | Comprueba el formato sin tocar ficheros                                         |
 
 Los `check:*` van después de `npm run build`. `check:caddy` necesita el binario de Caddy (`caddy` en el `PATH` o `CADDY=/ruta/caddy`).
 
@@ -61,6 +62,7 @@ src/
   lib/collection.ts        Acceso a la colección para los componentes y claves del menú y del pie
   lib/pendientes.ts        Búsqueda de {{PENDIENTE en un directorio
   lib/seo-check.ts         Reglas de check:seo sobre el HTML de dist/
+  lib/i18n-check.ts        Reglas de check:i18n sobre el HTML de dist/
   lib/claims-check.ts      Reglas de check:claims: claims biocidas en dist/ e imágenes con C2PA de IA
   lib/contact-check.ts     Reglas de check:contact: teléfono y WhatsApp de cada página
   lib/umami.ts             Medición con Umami (M3.3): script, dominio y atributos de los eventos
@@ -154,6 +156,8 @@ El build falla en cualquier entorno si dos páginas del mismo idioma comparten r
 `src/components/Seo.astro` (desde `BaseLayout`) pone en el `<head>` el `title` y la `description` del frontmatter, la canonical absoluta a `https://limpiamostuaire.es`, Open Graph con la imagen por defecto `public/og.png` y un `hreflang` por cada idioma en el que exista la página (mismo `translationKey`), más `x-default` a la versión en español. Una página que solo existe en un idioma lleva hreflang solo a sí misma: el selector de idioma lleva a la home del otro, pero eso no es una equivalente. La canonical apunta siempre a producción, también en staging.
 
 `npm run check:seo` lo comprueba en `dist/` (reglas en `src/lib/seo-check.ts`): un solo `<h1>`; `title` ≤ 60 y `description` ≤ 155 caracteres; `<html lang>` según la ruta; canonical y `og:url` a la propia URL; hreflang a sí misma, recíproco y con `x-default` a la española; `og:image` existente; y enlaces internos solo a páginas del mismo idioma. El único enlace que puede cruzar de idioma es el que lleva `hreflang` (el selector). Las 404 (`404.html` y `en/404.html`) van sin canonical ni hreflang.
+
+`npm run check:i18n` completa el idioma (reglas en `src/lib/i18n-check.ts`): el selector de cada página lleva a la URL de su `hreflang` y ofrece todas las versiones, y ningún texto visible, `title`, `description`, `alt`, `aria-label` ni `placeholder` está en el otro idioma. Lo detecta por palabras funcionales (dos o más del otro idioma y menos del propio); la marca y los municipios están en `PROPER_NOUNS`. Lo que lleva su propio `lang` (el nombre de cada idioma en el selector) no cuenta.
 
 ### Datos estructurados
 

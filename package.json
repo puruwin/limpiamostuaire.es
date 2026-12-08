@@ -17,6 +17,7 @@
     "check:csp": "node scripts/check-csp.mjs",
     "check:caddy": "node scripts/check-caddy.mjs",
     "check:seo": "node scripts/check-seo.mjs",
+    "check:i18n": "node scripts/check-i18n.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
