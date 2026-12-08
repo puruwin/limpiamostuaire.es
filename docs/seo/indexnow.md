@@ -19,8 +19,10 @@ $ curl -s https://limpiamostuaire.es/cb7fb6c0428e2915a9da45321d64d381.txt   # la
 ## Cuándo enviar
 
 - **Nunca antes del lanzamiento (M5.2).** Hasta entonces el apex lleva `noindex` y enviar URLs no sirve de nada.
-- En el lanzamiento, todas las URLs del sitemap, una vez.
-- Después, solo las URLs nuevas o con cambios de contenido (las que cambian su `updated`), cuando estén ya en producción. Reenviar URLs sin cambios no ayuda y puede acabar en 429.
+- En el lanzamiento, todas las URLs del sitemap, una vez: workflow manual **indexnow** (`npm run indexnow -- --todas`), ver [lanzamiento.md](lanzamiento.md).
+- Después, solo las URLs nuevas o con cambios de contenido (las que cambian su `updated`). Lo hace solo el job `deploy` de `ci.yml` en cada deploy a producción con `SITE_ENV=production`: compara el sitemap publicado antes de subir con el nuevo (`--cambios`). Si IndexNow falla, el deploy no se para. Reenviar URLs sin cambios no ayuda y puede acabar en 429.
+
+Los comandos de abajo quedan para envíos a mano.
 
 ## Comando
 

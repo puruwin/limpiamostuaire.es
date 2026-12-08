@@ -187,7 +187,8 @@ La 404 no lleva JSON-LD. Para validar a mano, pega el HTML de `dist/index.html` 
 - `/sitemap.xml` lista todas las páginas de la colección salvo los borradores. El `lastmod` de cada una es su campo `updated`, no la fecha del build: cambia `updated` solo cuando cambie el contenido de verdad. `check:seo` exige que cada URL del sitemap sea una página de `dist/` con `lastmod` válido y, en producción, que estén todas.
 - `/robots.txt` es igual en todos los entornos: permite todo y enlaza el sitemap. Nunca lleva `Disallow` fuera de producción, porque lo que impide indexar es el `noindex` ([`docs/despliegue.md`](docs/despliegue.md#indexación)). `check:robots` lo comprueba.
 - La 404 de cada idioma (`src/components/NotFound.astro`) sale en `dist/404.html` y `dist/en/404.html`. Caddy la sirve con estado 404 en cualquier ruta que no exista: la inglesa bajo `/en/`, la española en el resto.
-- IndexNow (Bing, Copilot): clave y comando de envío en [`docs/seo/indexnow.md`](docs/seo/indexnow.md). Solo tras el lanzamiento.
+- IndexNow (Bing, Copilot): clave y envíos en [`docs/seo/indexnow.md`](docs/seo/indexnow.md). Cada deploy a producción envía lo nuevo o cambiado.
+- Alta en Search Console y Bing: [`docs/seo/lanzamiento.md`](docs/seo/lanzamiento.md).
 
 ## Teléfono y WhatsApp
 
