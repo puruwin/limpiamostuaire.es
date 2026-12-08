@@ -9,8 +9,7 @@ import type { Foto } from "./trabajos.ts";
 //   import turbina from "../assets/pasos/turbina.jpg";
 //   export const fotosPasos = { turbina: { src: turbina, alt: { es: "…", en: "…" } } };
 //
-// Un paso sin foto enseña un hueco con un {{PENDIENTE, que bloquea el build de
-// producción.
+// Un paso sin foto enseña solo el texto.
 
 export const pasos = [
   "antes",

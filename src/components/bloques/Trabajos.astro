@@ -4,25 +4,15 @@ import { trabajos } from "../../data/trabajos";
 import { useTranslations } from "../../i18n/ui";
 import { asLocale } from "../../lib/current-locale";
 
-// Antes y después de trabajos reales (src/data/trabajos.ts). Sin trabajos,
-// dos huecos con un {{PENDIENTE (M0.4).
+// Antes y después de trabajos reales (src/data/trabajos.ts). Sin trabajos no
+// pinta nada (decisión de David, 08/12/2026: mejor indexar ya que enseñar
+// huecos); las secciones dedicadas se ocultan con <Seccion requiere>.
 const locale = asLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const sizes = "(min-width: 48rem) 22rem, 45vw";
 ---
 
-{trabajos.length === 0 ? (
-  <figure>
-    <div class="grid grid-cols-2 gap-3">
-      {[t("works.before"), t("works.after")].map((label) => (
-        <div class="flex aspect-[4/3] items-center justify-center rounded-2xl border-2 border-dashed border-tinta/30 bg-papel font-bold">
-          {label}
-        </div>
-      ))}
-    </div>
-    <figcaption class="mt-3 text-sm">{t("works.pending")}</figcaption>
-  </figure>
-) : (
+{trabajos.length > 0 && (
   <div class="grid gap-8 lg:grid-cols-2">
     {trabajos.map((trabajo) => (
       <figure>
