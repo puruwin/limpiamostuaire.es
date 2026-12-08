@@ -130,8 +130,32 @@ jobs:
           DEST="${{ vars.DEPLOY_USER || 'ltadeploy' }}@${{ vars.DEPLOY_HOST }}:api/$TARGET/"
           rsync -rtz --chmod=D755,F644 --delete --delay-updates --exclude=REVISION api/ "$DEST"
           rsync -rtz --chmod=F644 api/REVISION "$DEST"
+      # IndexNow (docs/seo/indexnow.md): solo producción indexable. Se guarda
+      # el sitemap publicado antes de subir el nuevo para enviar solo lo que
+      # cambia. Un fallo de IndexNow no tumba el deploy.
+      - name: Sitemap publicado antes del deploy
+        if: env.TARGET == 'production' && vars.SITE_ENV == 'production'
+        run: curl -fsS https://limpiamostuaire.es/sitemap.xml -o "$RUNNER_TEMP/sitemap-antes.xml" || true
       - name: Subir dist/ al VPS
         # rrsync en el servidor limita la clave a /srv/limpiamostuaire: la ruta es relativa a ella.
         run: >-
           rsync -rtz --chmod=D755,F644 --delete --delay-updates
           dist/ "${{ vars.DEPLOY_USER || 'ltadeploy' }}@${{ vars.DEPLOY_HOST }}:$TARGET/"
+      - uses: actions/checkout@v7
+        if: env.TARGET == 'production' && vars.SITE_ENV == 'production'
+        with:
+          path: repo
+          sparse-checkout: |
+            scripts/indexnow.mjs
+            src/lib/indexnow.ts
+            src/lib/site.ts
+            .node-version
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v7
+        if: env.TARGET == 'production' && vars.SITE_ENV == 'production'
+        with:
+          node-version-file: repo/.node-version
+      - name: Avisar a IndexNow de lo nuevo o cambiado
+        if: env.TARGET == 'production' && vars.SITE_ENV == 'production'
+        continue-on-error: true
+        run: node repo/scripts/indexnow.mjs --cambios "$RUNNER_TEMP/sitemap-antes.xml" dist/sitemap.xml

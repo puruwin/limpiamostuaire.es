@@ -1,0 +1,17 @@
+name: indexnow
+
+# Envío manual de todas las URLs del sitemap publicado a IndexNow
+# (docs/seo/indexnow.md). Una vez en el lanzamiento (M5.2); después, ci.yml
+# envía solo lo nuevo o cambiado en cada deploy a producción.
+on:
+  workflow_dispatch:
+
+jobs:
+  todas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - run: node scripts/indexnow.mjs --todas
