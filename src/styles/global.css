@@ -97,3 +97,10 @@
     display: none;
   }
 }
+
+/* Dos secciones seguidas con el mismo fondo (pasa cuando <Seccion requiere>
+   oculta la de en medio): un filo para que no se fundan. */
+section.bg-fondo + section.bg-fondo,
+section.bg-suave + section.bg-suave {
+  border-top: 1px solid rgb(18 49 63 / 0.12);
+}

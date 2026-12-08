@@ -9,8 +9,8 @@ import type { Locale } from "../i18n/locales.ts";
 //
 //   import antes from "../assets/trabajos/altea-salon-antes.jpg";
 //
-// Mientras la lista esté vacía, el bloque enseña un {{PENDIENTE, que bloquea
-// el build de producción.
+// Mientras la lista esté vacía, el bloque no pinta nada y las secciones con
+// <Seccion requiere="trabajos"> no salen.
 
 export interface Foto {
   src: ImageMetadata;
