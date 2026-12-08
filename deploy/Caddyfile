@@ -89,12 +89,10 @@
 
 # --- Sitios --- (check:caddy prueba solo lo anterior a esta línea)
 
-# Producción. Hasta el lanzamiento (M5.2) el repo construye main con
-# SITE_ENV=provisional (meta noindex) y esta cabecera cubre además lo que no es
-# HTML. En M5.2: quitar la línea X-Robots-Tag y pasar SITE_ENV a production.
+# Producción, indexable desde el lanzamiento (M5.2, 08/12/2026): sin
+# X-Robots-Tag y con SITE_ENV=production en el build.
 limpiamostuaire.es {
 	root * /srv/limpiamostuaire/production
-	header X-Robots-Tag "noindex, nofollow"
 	import lta_api 4311
 	import lta_static
 }
