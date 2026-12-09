@@ -2,7 +2,7 @@ import type { Foto } from "./trabajos.ts";
 import portada from "../assets/fotos/portada.jpg";
 import revision from "../assets/fotos/revision.jpg";
 import cepillado from "../assets/fotos/cepillado.jpg";
-import lanza from "../assets/fotos/lanza.jpg";
+import escalera from "../assets/fotos/escalera.jpg";
 import filtrosSucios from "../assets/pasos/filtros.jpg";
 import filtrosPolvo from "../assets/trabajos/polop-filtros-antes.jpg";
 import lamasSucias from "../assets/trabajos/polop-lamas-antes.jpg";
@@ -16,8 +16,8 @@ export const fotos = {
   portada: {
     src: portada,
     alt: {
-      es: "David, de Ti&Di, con gafas y mascarilla, limpiando un split con la funda de protección puesta",
-      en: "David from Ti&Di, wearing goggles and a mask, cleaning a split unit with the protective cover fitted",
+      es: "David, de Ti&Di, con gafas y mascarilla, lavando un split con la lanza y la funda de protección puesta",
+      en: "David from Ti&Di, wearing goggles and a mask, washing a split unit with the lance and the protective cover fitted",
     },
   },
   revision: {
@@ -34,11 +34,11 @@ export const fotos = {
       en: "David brushing the barrel fan of a split unit with the protective cover fitted",
     },
   },
-  lanza: {
-    src: lanza,
+  escalera: {
+    src: escalera,
     alt: {
-      es: "Lavado de la batería de un split con la lanza de agua, con la funda recogiendo el agua",
-      en: "Washing a split unit coil with the water lance, with the cover catching the water",
+      es: "David, de Ti&Di, limpiando un split desde la escalera con la funda de protección puesta",
+      en: "David from Ti&Di cleaning a split unit from the ladder with the protective cover fitted",
     },
   },
   "filtros-sucios": {
