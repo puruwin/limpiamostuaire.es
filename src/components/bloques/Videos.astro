@@ -1,0 +1,50 @@
+---
+import { getImage } from "astro:assets";
+import { videos } from "../../data/videos";
+import { asLocale } from "../../lib/current-locale";
+
+// Vídeos cortos de trabajos reales (src/data/videos.ts): sin sonido, en
+// bucle y con controles para pararlos. preload="none" y póster para no
+// cargar nada hasta que el navegador empieza a reproducirlos.
+interface Props {
+  titulo: string;
+}
+
+const { titulo } = Astro.props;
+const locale = asLocale(Astro.currentLocale);
+const posters = await Promise.all(
+  videos.map((video) => getImage({ src: video.poster, format: "webp" })),
+);
+---
+
+{videos.length > 0 && (
+  <div class="mt-10 space-y-3">
+    <h3 class="text-xl font-bold">{titulo}</h3>
+    <slot />
+    <div class="grid max-w-2xl gap-6 pt-3 sm:grid-cols-2">
+      {videos.map((video, i) => (
+        <figure>
+          <video
+            class="aspect-[9/16] w-full rounded-2xl bg-tinta object-cover"
+            width={video.poster.width}
+            height={video.poster.height}
+            poster={posters[i]?.src}
+            aria-label={video.pie[locale]}
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            preload="none"
+          >
+            <source src={video.webm} type="video/webm" />
+            <source src={video.mp4} type="video/mp4" />
+          </video>
+          <figcaption class="mt-3 text-sm font-medium">
+            {video.pie[locale]}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+)}

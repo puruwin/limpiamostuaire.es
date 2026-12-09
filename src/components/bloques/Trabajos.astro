@@ -9,11 +9,11 @@ import { asLocale } from "../../lib/current-locale";
 // huecos); las secciones dedicadas se ocultan con <Seccion requiere>.
 const locale = asLocale(Astro.currentLocale);
 const t = useTranslations(locale);
-const sizes = "(min-width: 48rem) 22rem, 45vw";
+const sizes = "(min-width: 56rem) 27rem, 45vw";
 ---
 
 {trabajos.length > 0 && (
-  <div class="grid gap-8 lg:grid-cols-2">
+  <div class="grid gap-10">
     {trabajos.map((trabajo) => (
       <figure>
         <div class="grid grid-cols-2 gap-3">
@@ -25,7 +25,7 @@ const sizes = "(min-width: 48rem) 22rem, 45vw";
               <Image
                 src={foto.src}
                 alt={foto.alt[locale]}
-                widths={[360, 720]}
+                widths={[360, 720, 1080]}
                 sizes={sizes}
                 class="aspect-[4/3] w-full rounded-2xl object-cover"
               />
