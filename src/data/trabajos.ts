@@ -1,6 +1,10 @@
 import type { ImageMetadata } from "astro";
 import type { business } from "./business.ts";
 import type { Locale } from "../i18n/locales.ts";
+import filtrosAntes from "../assets/trabajos/polop-filtros-antes.jpg";
+import filtrosDespues from "../assets/trabajos/polop-filtros-despues.jpg";
+import lamasAntes from "../assets/trabajos/polop-lamas-antes.jpg";
+import lamasDespues from "../assets/trabajos/polop-lamas-despues.jpg";
 
 // Trabajos reales para el bloque «Trabajos reales» (src/components/bloques/
 // Trabajos.astro). Solo fotos propias, con permiso por escrito y sin caras ni
@@ -25,4 +29,44 @@ export interface Trabajo {
   despues: Foto;
 }
 
-export const trabajos: readonly Trabajo[] = [];
+export const trabajos: readonly Trabajo[] = [
+  {
+    municipio: "Polop",
+    equipo: { es: "Split de pared: filtros", en: "Wall split unit: filters" },
+    antes: {
+      src: filtrosAntes,
+      alt: {
+        es: "Filtros del split cubiertos de polvo gris, antes de la limpieza",
+        en: "Split unit filters covered in grey dust, before the cleaning",
+      },
+    },
+    despues: {
+      src: filtrosDespues,
+      alt: {
+        es: "Los mismos filtros limpios, después de la limpieza",
+        en: "The same filters clean, after the cleaning",
+      },
+    },
+  },
+  {
+    municipio: "Polop",
+    equipo: {
+      es: "Split de pared: lamas y turbina",
+      en: "Wall split unit: louvres and fan",
+    },
+    antes: {
+      src: lamasAntes,
+      alt: {
+        es: "Salida de aire del split con puntos negros en las lamas y suciedad en la turbina, antes de la limpieza",
+        en: "Split unit air outlet with black spots on the louvres and dirt on the fan, before the cleaning",
+      },
+    },
+    despues: {
+      src: lamasDespues,
+      alt: {
+        es: "La salida de aire del split limpia, después de la limpieza",
+        en: "The split unit air outlet clean, after the cleaning",
+      },
+    },
+  },
+];
