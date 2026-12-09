@@ -1,6 +1,7 @@
 import Contacto from "./Contacto.astro";
 import Ejemplo from "./Ejemplo.astro";
 import EnlacePagina from "./EnlacePagina.astro";
+import Foto from "./Foto.astro";
 import Formulario from "./Formulario.astro";
 import Lanzamiento from "./Lanzamiento.astro";
 import Municipios from "./Municipios.astro";
@@ -24,6 +25,7 @@ export const bloques = {
   Contacto,
   Ejemplo,
   EnlacePagina,
+  Foto,
   Formulario,
   Lanzamiento,
   Municipios,

@@ -1,0 +1,22 @@
+---
+import { Image } from "astro:assets";
+import { fotos, type FotoId } from "../../data/fotos";
+import { asLocale } from "../../lib/current-locale";
+
+// Una foto propia dentro de una sección (src/data/fotos.ts).
+interface Props {
+  id: FotoId;
+}
+
+const { id } = Astro.props;
+const locale = asLocale(Astro.currentLocale);
+const foto = fotos[id];
+---
+
+<Image
+  src={foto.src}
+  alt={foto.alt[locale]}
+  widths={[360, 720, 1080]}
+  sizes="(min-width: 48rem) 42rem, calc(100vw - 2rem)"
+  class="aspect-[4/3] w-full max-w-2xl rounded-2xl object-cover"
+/>
