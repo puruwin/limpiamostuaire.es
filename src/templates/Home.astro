@@ -4,9 +4,11 @@ import Botones from "../components/bloques/Botones.astro";
 import Lanzamiento from "../components/bloques/Lanzamiento.astro";
 import PrecioDesde from "../components/bloques/PrecioDesde.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import { fotos } from "../data/fotos";
 
 // Home: cabecera con H1, entradilla, «desde» y botones, todo a la vista sin
-// hacer scroll en móvil. Debajo, los bloques del .mdx (src/components/bloques/).
+// hacer scroll en móvil; la foto de portada va después, a todo el ancho. Debajo, los bloques del .mdx (src/components/bloques/).
 interface Props {
   page: CollectionEntry<"pages">;
 }
@@ -34,6 +36,14 @@ const { locale, title, description, h1, lead, translationKey } = page.data;
         <Lanzamiento locale={locale} />
       </div>
       <Botones locale={locale} translationKey={translationKey} />
+      <Image
+        src={fotos.portada.src}
+        alt={fotos.portada.alt[locale]}
+        widths={[480, 960, 1440]}
+        sizes="(min-width: 72rem) 70rem, calc(100vw - 2rem)"
+        loading="eager"
+        class="aspect-[4/3] w-full rounded-2xl object-cover sm:aspect-[2/1] lg:col-span-2"
+      />
     </div>
   </section>
   <slot />
