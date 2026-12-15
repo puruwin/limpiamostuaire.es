@@ -134,7 +134,7 @@ export const suplementos = {
  * Precio de lanzamiento: 1 split en casa, IVA incluido, hasta `hasta`
  * (incluido, hora de Madrid). Con más splits en la misma visita, el primero
  * sale a este precio y cada uno de los demás al del split adicional (decidido
- * el 26-11-2026). En la ficha está publicado como Oferta con la
+ * el 26-11-2026; fin alargado del 23-12-2026 al 31-01-2027 el 15-12-2026). En la ficha está publicado como Oferta con la
  * misma fecha de fin. La web lo enseña solo si el build es de esa fecha o
  * anterior: pasada, hace falta un despliegue para quitarlo.
  */
@@ -143,7 +143,7 @@ export const lanzamiento = {
   splits: 1,
   price: 59,
   vatIncluded: true,
-  hasta: "2026-12-23",
+  hasta: "2027-01-31",
 } as const satisfies Omit<Tarifa, "name"> & { hasta: string };
 
 /** Fecha "AAAA-MM-DD" de `now` en Madrid. */

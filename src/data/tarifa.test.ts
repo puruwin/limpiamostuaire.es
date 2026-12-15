@@ -21,11 +21,11 @@ test("lanzamiento: más barato que la tarifa de 1 split en casa", () => {
 });
 
 test("lanzamientoVigente: hasta el último día incluido, hora de Madrid", () => {
-  // 23/12 a las 23:30 en Madrid (22:30 UTC): vigente.
-  assert.equal(lanzamientoVigente(new Date("2026-12-23T22:30:00Z")), true);
-  // 24/12 a las 00:30 en Madrid (23:30 UTC del 23): ya no.
-  assert.equal(fechaMadrid(new Date("2026-12-23T23:30:00Z")), "2026-12-24");
-  assert.equal(lanzamientoVigente(new Date("2026-12-23T23:30:00Z")), false);
+  // 31/01 a las 23:30 en Madrid (22:30 UTC): vigente.
+  assert.equal(lanzamientoVigente(new Date("2027-01-31T22:30:00Z")), true);
+  // 01/02 a las 00:30 en Madrid (23:30 UTC del 31): ya no.
+  assert.equal(fechaMadrid(new Date("2027-01-31T23:30:00Z")), "2027-02-01");
+  assert.equal(lanzamientoVigente(new Date("2027-01-31T23:30:00Z")), false);
   assert.equal(lanzamientoVigente(new Date("2026-11-26T10:00:00Z")), true);
 });
 
