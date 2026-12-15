@@ -44,7 +44,7 @@ const umamiWebsiteId = PUBLIC_UMAMI_WEBSITE_ID?.trim();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {/* Barra del navegador del color de la cabecera (fondo). */}
-    <meta name="theme-color" content="#f7f3ec" />
+    <meta name="theme-color" content="#ffffff" />
     {
       /* Solo SITE_ENV=production es indexable (docs/despliegue.md#indexación). */
       (!isIndexable || noindex) && (
@@ -54,6 +54,7 @@ const umamiWebsiteId = PUBLIC_UMAMI_WEBSITE_ID?.trim();
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Font cssVariable="--font-figtree" preload />
+    <Font cssVariable="--font-fredoka" preload />
     <Seo
       lang={lang}
       title={title}

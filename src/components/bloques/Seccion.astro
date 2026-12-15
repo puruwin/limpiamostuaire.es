@@ -1,18 +1,22 @@
 ---
+import Pareja from "../../../brand/tidi/pareja.svg";
 import { resenas } from "../../data/resenas";
 import { trabajos } from "../../data/trabajos";
 
 // Sección de una página con su h2. `tono` alterna el fondo entre bloques.
+// `sello` pone al lado la ilustración de Tamar y David (DESIGN.md: sello de
+// marca, como mucho una vez por página y nunca en lugar de una foto real).
 // `requiere` la oculta entera mientras no haya trabajos con fotos (y, con
 // "trabajos-o-resenas", tampoco reseñas): así no se enseñan huecos (M0.4).
 interface Props {
   id: string;
   titulo: string;
-  tono?: "fondo" | "suave" | "tinta";
+  tono?: "fondo" | "suave" | "tinta" | "rosa";
+  sello?: boolean;
   requiere?: "trabajos" | "trabajos-o-resenas";
 }
 
-const { id, titulo, tono = "fondo", requiere } = Astro.props;
+const { id, titulo, tono = "fondo", sello = false, requiere } = Astro.props;
 const visible =
   requiere === undefined ||
   trabajos.length > 0 ||
@@ -21,18 +25,32 @@ const tonos = {
   fondo: "bg-fondo",
   suave: "bg-suave",
   tinta: "seccion-tinta bg-tinta text-fondo",
+  rosa: "bg-calido",
 };
 ---
 
 {visible && (
   <section id={id} aria-labelledby={`${id}-titulo`} class={tonos[tono]}>
-    <div class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
-      <h2 id={`${id}-titulo`} class="text-2xl font-bold sm:text-3xl">
-        {titulo}
-      </h2>
-      <div class="prosa mt-6 max-w-4xl">
-        <slot />
+    <div
+      class:list={[
+        "mx-auto max-w-6xl px-4 py-12 sm:py-16",
+        sello && "grid gap-8 lg:grid-cols-[1fr_16rem] lg:gap-x-12",
+      ]}
+    >
+      <div>
+        <h2 id={`${id}-titulo`} class="text-2xl font-bold sm:text-3xl">
+          {titulo}
+        </h2>
+        <div class="prosa mt-6 max-w-4xl">
+          <slot />
+        </div>
       </div>
+      {sello && (
+        <Pareja
+          class="order-first h-32 w-auto justify-self-start sm:h-40 lg:order-none lg:h-auto lg:w-full lg:self-start"
+          aria-hidden="true"
+        />
+      )}
     </div>
   </section>
 )}

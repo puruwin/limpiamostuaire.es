@@ -1,19 +1,28 @@
 @import "tailwindcss";
 
-/* Paleta «Mar y arena», tipografía y componentes de DESIGN.md. Sin modo
-   oscuro (M1.4). */
+/* Paleta Ti&Di (dirección F, DESIGN.md): blanco, gris y rosa de la marca
+   paraguas. Los nombres de los tokens se mantienen para no tocar cada
+   plantilla. Sin modo oscuro (M1.4). */
 @theme {
   --font-sans: var(--font-figtree), system-ui, sans-serif;
+  /* Titulares y marca: Fredoka, la letra del wordmark de Ti&Di. */
+  --font-display:
+    var(--font-fredoka), var(--font-figtree), system-ui, sans-serif;
 
-  --color-tinta: #12313f;
-  /* Solo texto grande sobre fondo (4,5:1); el pequeño usa acento-texto. */
-  --color-acento: #1f7a8c;
-  --color-acento-texto: #176474;
-  /* Superficie; nunca texto (1,6:1 sobre fondo). */
-  --color-calido: #e3b98a;
-  --color-fondo: #f7f3ec;
-  --color-suave: #e2eeec;
-  --color-agua-clara: #9fd3dc;
+  /* Gris de Ti&Di: texto y superficies oscuras (10,6:1 sobre blanco). */
+  --color-tinta: #413d42;
+  /* Rosa de Ti&Di: superficies, iconos y botón sobre gris; nunca texto
+     sobre blanco (2,2:1). Texto gris encima: 4,96:1. */
+  --color-acento: #f397a5;
+  /* Rosa oscuro para texto y enlaces sobre blanco (5,1:1). */
+  --color-acento-texto: #b8475a;
+  /* Rosa claro: bloques de color; texto gris encima (6,9:1). */
+  --color-calido: #f7c2cb;
+  --color-fondo: #ffffff;
+  /* Superficie neutra cálida para tarjetas y menú activo. */
+  --color-suave: #f4eff1;
+  /* Rosa claro sobre gris (6,9:1): enlaces y foco en el pie y bloques oscuros. */
+  --color-agua-clara: #f7c2cb;
   --color-papel: #ffffff;
 }
 
@@ -49,6 +58,8 @@ html {
 /* Tipografía (skill impeccable, typeset): titulares equilibrados y sin
    palabras sueltas en la última línea del texto. */
 :where(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 600;
   text-wrap: balance;
 }
 

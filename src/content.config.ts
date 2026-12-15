@@ -36,6 +36,13 @@ const pages = defineCollection({
     /** Entradilla bajo el H1 (plantillas home y pagina). */
     lead: z.string().trim().min(1).optional(),
     template: z.enum(["basica", "home", "pagina", "operador", "legal"]),
+    /**
+     * Cabecera de la plantilla pagina (DESIGN.md#tono-por-cliente): «oscuro»,
+     * gris de Ti&Di, para negocios; sin valor, blanca.
+     */
+    tono: z.enum(["claro", "oscuro"]).default("claro"),
+    /** «Desde» y botones en la cabecera de la plantilla pagina. */
+    precio: z.enum(["vivienda", "negocio"]).optional(),
     /** Un borrador se genera en staging y provisional; en producción rompe el build. */
     draft: z.boolean().default(false),
     updated: z.coerce.date(),

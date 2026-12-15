@@ -1,59 +1,62 @@
 ---
-name: Limpiamos tu aire
-description: Limpieza en profundidad de aires acondicionados. Marca paraguas con operadores locales (Ti&Di en Benidorm).
+name: Ti&Di · Limpiamos tu aire
+description: Limpieza en profundidad de aires acondicionados. Ti&Di (Tamar y David) es la marca; «Limpiamos tu aire» es el servicio y el dominio.
 colors:
-  tinta: "#12313f"
-  acento: "#1f7a8c"
-  acento-texto: "#176474"
-  calido: "#e3b98a"
-  fondo: "#f7f3ec"
-  suave: "#e2eeec"
-  agua-clara: "#9fd3dc"
+  tinta: "#413d42"
+  acento: "#f397a5"
+  acento-texto: "#b8475a"
+  calido: "#f7c2cb"
+  fondo: "#ffffff"
+  suave: "#f4eff1"
+  agua-clara: "#f7c2cb"
   papel: "#ffffff"
-operadores:
-  tidi:
-    gris: "#413d42"
-    rosa: "#f397a5"
-    rosa-claro: "#f7c2cb"
 typography:
-  marca:
+  display:
+    fontFamily: "Fredoka, Figtree, system-ui, sans-serif"
+    weights: [600, 700]
+    uso: "titulares (h1–h3), nombre del servicio junto al logo, kicker"
+  texto:
     fontFamily: "Figtree, system-ui, sans-serif"
-    weights: [400, 500, 700]
-  operador-tidi:
-    fontFamily: "Fredoka"
-    fontWeight: 700
-    uso: "solo el wordmark de Ti&Di, ya trazado en SVG; no se carga en la web"
+    weights: [400, 500, 600, 700]
 ---
 
-# Design System: Limpiamos tu aire
+# Design System: Ti&Di · Limpiamos tu aire
 
-<!-- Identidad decidida en la entrevista de M0.6 (25-11-2026). Componentes fijados en M1.4 (26-11-2026). -->
+<!-- Identidad de M0.6 (25-11-2026) y componentes de M1.4 (26-11-2026). Rediseño F (15-12-2026): Ti&Di pasa a marca paraguas. -->
 
-## Jerarquía de marcas
+## Jerarquía de marcas (dirección F, 15-12-2026)
 
-- **Limpiamos tu aire** es la marca de la web y del servicio. Su identidad es neutra respecto al operador para poder replicarla en otras localidades (M7.2).
-- **Ti&Di** (Tamar y David) es el **operador en Benidorm**. En la web aparece como bloque de operador («Tu operador en Benidorm: Ti&Di»), en `/benidorm/`, en _Sobre nosotros_ y en el pie, nunca en la cabecera junto al logo paraguas.
-- La ficha de Google es de Ti&Di y usa su avatar; la web enlaza desde la ficha a `/benidorm/`.
-- El rosa es de Ti&Di. El paraguas no lo usa, para que cada operador conserve su color.
+- **Ti&Di** (Tamar y David) es la marca: logo de la cabecera, del pie, favicon y ficha de Google. Sirve también para otros servicios de limpieza que añadan después.
+- **Limpiamos tu aire** es el servicio y el dominio. Va como etiqueta junto al wordmark («Ti&Di | Limpiamos tu aire»), en Fredoka 600 con un filete rosa a la izquierda.
+- Se abandona el plan de replicar la marca con otros operadores en otras localidades (M7.2): la identidad ya no es neutra respecto al operador.
+- Pendiente de decidir: nombre del `Organization` y del `WebSite` en los datos estructurados y el sufijo de marca de los títulos, que siguen como «Limpiamos tu aire».
 
-## Paleta (A · Mar y arena)
+## Paleta (F · Ti&Di)
 
-| Token          | Hex       | Uso                                                                                                                |
-| -------------- | --------- | ------------------------------------------------------------------------------------------------------------------ |
-| `tinta`        | `#12313f` | Texto, botón principal, fondo de bloques oscuros                                                                   |
-| `acento`       | `#1f7a8c` | Símbolo, iconos, fondos de icono/favicon. Como texto sobre `fondo` está justo en 4,5:1: úsalo solo en texto grande |
-| `acento-texto` | `#176474` | Enlaces y texto pequeño en color sobre `fondo` (6,1:1)                                                             |
-| `calido`       | `#e3b98a` | Acento cálido de superficie (bloque de operador, detalles). Nunca para texto (1,6:1 sobre `fondo`)                 |
-| `fondo`        | `#f7f3ec` | Fondo de página (arena clara)                                                                                      |
-| `suave`        | `#e2eeec` | Chips y superficies secundarias                                                                                    |
-| `agua-clara`   | `#9fd3dc` | Símbolo sobre `tinta` (logo invertido)                                                                             |
+Los nombres de los tokens se mantienen de la paleta anterior para no tocar cada plantilla; cambian los valores.
 
-Contrastes comprobados: `tinta`/`fondo` 12,4:1 · `tinta`/`suave` 11,5:1 · `tinta`/`calido` 7,5:1 · `fondo`/`acento` 4,5:1 · `agua-clara`/`tinta` 8,4:1.
+| Token          | Hex       | Uso                                                                                             |
+| -------------- | --------- | ----------------------------------------------------------------------------------------------- |
+| `tinta`        | `#413d42` | Gris de Ti&Di. Texto, botón principal sobre blanco, cabecera de negocios, pie                   |
+| `acento`       | `#f397a5` | Rosa de Ti&Di. Superficies, iconos, botón principal sobre gris. Nunca texto sobre blanco        |
+| `acento-texto` | `#b8475a` | Rosa oscuro para texto pequeño y enlaces sobre blanco; hover del botón principal                |
+| `calido`       | `#f7c2cb` | Rosa claro: bloques de color (lanzamiento, «sin que tengas que estar»), fondo de la ilustración |
+| `fondo`        | `#ffffff` | Fondo de página                                                                                 |
+| `suave`        | `#f4eff1` | Secciones alternas, tarjetas, menú activo                                                       |
+| `agua-clara`   | `#f7c2cb` | Enlaces, hover y foco sobre `tinta`                                                             |
+
+Contrastes: `tinta`/blanco 10,6:1 · `tinta`/`suave` 9,4:1 · `tinta`/`acento` 4,96:1 · `tinta`/`calido` 6,9:1 · `acento-texto`/blanco 5,1:1 · `calido`/`tinta` 6,9:1 · `acento`/blanco 2,2:1 · `acento-texto`/`suave` 4,5:1 (por eso nunca texto).
 
 ## Tipografía
 
-- **Figtree** (OFL) para todo: wordmark y web. Pesos 400 (texto), 500 («tu aire» en el wordmark, subtítulos) y 700 (titulares, «limpiamos»). En M1.1 se autoaloja como variable desde `brand/fuentes/Figtree.ttf` (o `@fontsource-variable/figtree`); no se carga desde Google Fonts.
-- **Fredoka Bold** solo existe dentro del wordmark de Ti&Di, ya trazado. La web no la carga.
+- **Fredoka** (OFL, variable 300–700, `@fontsource-variable/fredoka`): titulares h1–h3 en 600/700, el nombre del servicio junto al logo y el kicker de la home. Es la letra del wordmark de Ti&Di.
+- **Figtree** (OFL, variable): el resto del texto. Las dos se autoalojan; no se carga nada de Google Fonts.
+
+## Tono por cliente
+
+- **Casas (home):** blanco, gris y rosa. Kicker «Tamar y David · Benidorm y alrededores» en `acento-texto`, foto real a la derecha y banda de precio gris con el «desde» en rosa y la pareja asomando encima.
+- **Negocios:** cabecera en `tinta` (frontmatter `tono: oscuro`, `precio: negocio`), botón principal rosa, sin ilustración. Sobrio: lo que pesa es el precio con factura y la organización.
+- **Apartamentos:** intermedio. Cabecera blanca con el «desde» en rosa claro (`precio: vivienda`) y la sección «Sin que tengas que estar» en rosa claro con la ilustración (`<Seccion tono="rosa" sello>`).
 
 ## Componentes (M1.4)
 
@@ -116,7 +119,9 @@ Contrastes comprobados: `tinta`/`fondo` 12,4:1 · `tinta`/`suave` 11,5:1 · `tin
 - **Errores:** texto en 700 en `red-700` bajo el campo, borde del campo en `red-700` y un resumen arriba con `role="alert"`.
 - **Enviar:** botón principal en `tinta`, como el de WhatsApp. Turnstile solo se ve si Cloudflare pide marcar la casilla.
 
-## Logo de Limpiamos tu aire
+## Logo de Limpiamos tu aire (anterior)
+
+Ya no se usa en la web desde el rediseño F; se conserva para el servicio si se quiere en furgoneta o factura. `public/og.png` y las imágenes de `public/og/` aún salen con este logo y la paleta anterior.
 
 - **Símbolo:** una «l» cuya cola termina en un remolino de aire. Es un trazo con remate redondo; en el lockup su grosor es un 15 % mayor que el asta de la «l» de Figtree Bold y mide 1,55 veces su altura.
 - **Wordmark:** «limpiamos tu aire», en minúsculas y como frase; «limpiamos» va en 700 y «tu aire» en 500.
@@ -136,18 +141,21 @@ Contrastes comprobados: `tinta`/`fondo` 12,4:1 · `tinta`/`suave` 11,5:1 · `tin
 | `png/apple-touch-icon.png`, `png/icono-192.png`, `png/icono-512.png` | iOS y manifest                                                |
 | `og.svg` → `png/og-1200x630.png` → `public/og.png`                   | Vista previa al compartir (Open Graph) mientras no haya fotos |
 
-## Ti&Di (operador en Benidorm)
+## Ti&Di
 
 - Base: `brand/tidi/original/identidad-chatgpt.png`. La ilustración la generó ChatGPT (C2PA, 02-10-2026).
-- **Ilustración de la pareja:** solo como avatar o logo (ficha de Google y bloque de operador). No se usa como ilustración decorativa ni sustituye a fotos reales de trabajos o de Tamar y David (M0.4).
+- **Ilustración de la pareja:** sello de identidad. Va en el avatar (ficha de Google, bloque de operador), en la banda de precio de la home, en el pie y como mucho en una sección por página (`sello`). Nunca sustituye a fotos reales de trabajos ni de Tamar y David (M0.4), ni va en la cabecera de negocios.
+- `pareja.svg`: vectorizada en local (vtracer) a partir de `original/identidad-chatgpt.png`, recorte 700×600 en (70, 30) a 2×, y optimizada con svgo. No lleva C2PA porque es un trazado nuevo, pero el origen sigue siendo IA: no se presenta como dibujo propio. Recomendado: que la redibuje un ilustrador antes de imprimirla o registrarla.
 - **Wordmark** rehecho con Fredoka Bold: «T» y «D» en `gris`, y «&» y los puntos de las íes en `rosa`, con el destello rosa arriba a la derecha.
 - **Monograma** «T&D» blanco sobre círculo `rosa`, para cuando la ilustración no cabe.
 
-| Archivo (`brand/tidi/`)                                     | Para                                         |
-| ----------------------------------------------------------- | -------------------------------------------- |
-| `wordmark.svg`, `wordmark-negro.svg`, `wordmark-blanco.svg` | Logo de Ti&Di                                |
-| `monograma.svg`                                             | Icono pequeño                                |
-| `png/avatar-512.png`, `png/avatar-128.webp`                 | Avatar ilustrado (ficha, bloque de operador) |
+| Archivo (`brand/tidi/`)                                                         | Para                                         |
+| ------------------------------------------------------------------------------- | -------------------------------------------- |
+| `wordmark.svg`, `wordmark-negro.svg`, `wordmark-blanco.svg`                     | Logo de Ti&Di                                |
+| `monograma.svg`                                                                 | Icono pequeño                                |
+| `png/avatar-512.png`, `png/avatar-128.webp`                                     | Avatar ilustrado (ficha, bloque de operador) |
+| `pareja.svg`                                                                    | Ilustración vectorial (sello en la web)      |
+| `monograma.svg` → `public/favicon.svg`, `public/favicon.ico`, `public/logo.png` | Favicon y logo de los datos estructurados    |
 
 ## Regenerar
 

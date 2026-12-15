@@ -1,5 +1,5 @@
 ---
-import Logo from "../../brand/limpiamostuaire/logo-horizontal.svg";
+import Logo from "../../brand/tidi/wordmark.svg";
 import Icon from "./Icon.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import { business, telHref, whatsappHref } from "../data/business";
@@ -46,11 +46,19 @@ const menu = await existingLinks(locale, [
   </div>
 
   <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 px-4 pb-3 lg:flex-nowrap">
+    {/* Marca paraguas Ti&Di y el servicio, Limpiamos tu aire (DESIGN.md). */}
     <a
       href={pagePath(locale, "")}
-      class="mr-auto inline-flex min-h-11 items-center rounded"
+      aria-label={`${business.brand}, ${business.operator}`}
+      class="mr-auto inline-flex min-h-11 items-center gap-3 rounded"
     >
-      <Logo class="h-6 w-auto sm:h-8" />
+      <Logo class="h-7 w-auto sm:h-9" aria-hidden="true" />
+      <span
+        class="border-l-2 border-acento pl-3 font-display text-sm leading-tight font-semibold sm:text-base"
+        aria-hidden="true"
+      >
+        {business.brand}
+      </span>
     </a>
 
     {menu.length > 0 && (
