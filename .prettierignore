@@ -4,3 +4,5 @@ package-lock.json
 docs/
 brand/
 .claude/
+.impeccable/hook.cache.json
+.impeccable/config.json
