@@ -1,4 +1,5 @@
 ---
+import { getCollection } from "astro:content";
 import { business } from "../data/business";
 import { ogLocale, type Locale } from "../i18n/locales";
 import { useTranslations } from "../i18n/ui";
@@ -48,9 +49,33 @@ const otherLocales = alternates
   .filter((hreflang): hreflang is Locale => hreflang !== "x-default")
   .filter((locale) => locale !== lang);
 
-// Imagen por defecto (brand/exportar.sh). Las de cada página llegarán con
-// las fotos propias (M0.4).
-const image = { path: "/og.png", width: 1200, height: 630, type: "image/png" };
+// Imagen de la página (campo `image` del .md, en public/og/) o, si no tiene,
+// la de por defecto (brand/exportar.sh).
+const own = translationKey
+  ? (
+      await getCollection(
+        "pages",
+        (entry) =>
+          entry.data.translationKey === translationKey &&
+          entry.data.locale === lang,
+      )
+    )[0]?.data.image
+  : undefined;
+const image = own
+  ? {
+      path: own.src,
+      width: 1200,
+      height: 630,
+      type: "image/jpeg",
+      alt: own.alt,
+    }
+  : {
+      path: "/og.png",
+      width: 1200,
+      height: 630,
+      type: "image/png",
+      alt: t("seo.ogImageAlt"),
+    };
 
 // Sin URL propia (404), sin JSON-LD: no hay página que describir.
 const jsonLd = canonical
@@ -92,6 +117,6 @@ const jsonLd = canonical
 <meta property="og:image:type" content={image.type} />
 <meta property="og:image:width" content={String(image.width)} />
 <meta property="og:image:height" content={String(image.height)} />
-<meta property="og:image:alt" content={t("seo.ogImageAlt")} />
+<meta property="og:image:alt" content={image.alt} />
 <meta name="twitter:card" content="summary_large_image" />
 {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}

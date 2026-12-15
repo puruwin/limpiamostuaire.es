@@ -39,6 +39,20 @@ const pages = defineCollection({
     /** Un borrador se genera en staging y provisional; en producción rompe el build. */
     draft: z.boolean().default(false),
     updated: z.coerce.date(),
+    /**
+     * Imagen al compartir (og:image) en lugar de /og.png: 1200×630 en
+     * public/og/<idioma>/, generada por scripts/generar-og.py, con lo importante en el cuadrado central de 630 px, que es
+     * lo que enseñan las miniaturas de WhatsApp. check:seo comprueba que
+     * exista en dist/.
+     */
+    image: z
+      .object({
+        src: z.string().regex(/^\/og\/(es|en)\/[a-z0-9-]+\.jpg$/, {
+          message: 'una ruta como "/og/es/precios.jpg"',
+        }),
+        alt: z.string().trim().min(1),
+      })
+      .optional(),
   }),
 });
 
