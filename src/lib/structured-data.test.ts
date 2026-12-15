@@ -32,7 +32,9 @@ test("marca y operador enlazados, con los datos de business", () => {
   const nodes = graph();
   const org = find(nodes, "Organization")!;
   const tidi = find(nodes, "LocalBusiness")!;
-  assert.equal(org.name, business.brand);
+  // Rediseño F: Ti&Di es la marca y «Limpiamos tu aire», el servicio.
+  assert.equal(org.name, business.operator);
+  assert.equal(org.alternateName, business.brand);
   assert.equal(tidi.name, business.operator);
   assert.deepEqual(tidi.parentOrganization, { "@id": org["@id"] });
   assert.equal(tidi.telephone, business.phone.e164);

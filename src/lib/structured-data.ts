@@ -83,7 +83,10 @@ export function buildGraph({
     {
       "@type": "Organization",
       "@id": ids.organization,
-      name: business.brand,
+      // Marca paraguas desde el rediseño F (DESIGN.md); el WebSite conserva
+      // el nombre del dominio.
+      name: business.operator,
+      alternateName: business.brand,
       url: absolute("/"),
       logo: {
         "@type": "ImageObject",

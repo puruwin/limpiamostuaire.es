@@ -5,10 +5,9 @@ colors:
   tinta: "#413d42"
   acento: "#f397a5"
   acento-texto: "#b8475a"
-  calido: "#f7c2cb"
+  rosa-claro: "#f7c2cb"
   fondo: "#ffffff"
   suave: "#f4eff1"
-  agua-clara: "#f7c2cb"
   papel: "#ffffff"
 typography:
   display:
@@ -35,17 +34,16 @@ typography:
 
 Los nombres de los tokens se mantienen de la paleta anterior para no tocar cada plantilla; cambian los valores.
 
-| Token          | Hex       | Uso                                                                                             |
-| -------------- | --------- | ----------------------------------------------------------------------------------------------- |
-| `tinta`        | `#413d42` | Gris de Ti&Di. Texto, botón principal sobre blanco, cabecera de negocios, pie                   |
-| `acento`       | `#f397a5` | Rosa de Ti&Di. Superficies, iconos, botón principal sobre gris. Nunca texto sobre blanco        |
-| `acento-texto` | `#b8475a` | Rosa oscuro para texto pequeño y enlaces sobre blanco; hover del botón principal                |
-| `calido`       | `#f7c2cb` | Rosa claro: bloques de color (lanzamiento, «sin que tengas que estar»), fondo de la ilustración |
-| `fondo`        | `#ffffff` | Fondo de página                                                                                 |
-| `suave`        | `#f4eff1` | Secciones alternas, tarjetas, menú activo                                                       |
-| `agua-clara`   | `#f7c2cb` | Enlaces, hover y foco sobre `tinta`                                                             |
+| Token          | Hex       | Uso                                                                                                                                     |
+| -------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `tinta`        | `#413d42` | Gris de Ti&Di. Texto, botón principal sobre blanco, cabecera de negocios, pie                                                           |
+| `acento`       | `#f397a5` | Rosa de Ti&Di. Superficies, iconos, botón principal sobre gris. Nunca texto sobre blanco                                                |
+| `acento-texto` | `#b8475a` | Rosa oscuro para texto pequeño y enlaces sobre blanco; hover del botón principal                                                        |
+| `rosa-claro`   | `#f7c2cb` | Rosa claro: bloques de color (lanzamiento, «sin que tengas que estar»), fondo de la ilustración y, sobre `tinta`, enlaces, hover y foco |
+| `fondo`        | `#ffffff` | Fondo de página                                                                                                                         |
+| `suave`        | `#f4eff1` | Secciones alternas, tarjetas, menú activo                                                                                               |
 
-Contrastes: `tinta`/blanco 10,6:1 · `tinta`/`suave` 9,4:1 · `tinta`/`acento` 4,96:1 · `tinta`/`calido` 6,9:1 · `acento-texto`/blanco 5,1:1 · `calido`/`tinta` 6,9:1 · `acento`/blanco 2,2:1 · `acento-texto`/`suave` 4,5:1 (por eso nunca texto).
+Contrastes: `tinta`/blanco 10,6:1 · `tinta`/`suave` 9,4:1 · `tinta`/`acento` 4,96:1 · `tinta`/`rosa-claro` 6,9:1 · `acento-texto`/blanco 5,1:1 · `rosa-claro`/`tinta` 6,9:1 · `acento`/blanco 2,2:1 · `acento-texto`/`suave` 4,5:1 (por eso nunca texto).
 
 ## Proceso
 
@@ -58,8 +56,8 @@ Herramientas de diseño y auditoría (impeccable, web-design-guidelines, taste-s
 
 ## Tono por cliente
 
-- **Casas (home):** blanco, gris y rosa. Kicker «Tamar y David · Benidorm y alrededores» en `acento-texto`, foto real a la derecha y banda de precio gris con el «desde» en rosa y la pareja asomando encima.
-- **Negocios:** cabecera en `tinta` (frontmatter `tono: oscuro`, `precio: negocio`), botón principal rosa, sin ilustración. Sobrio: lo que pesa es el precio con factura y la organización.
+- **Casas (home):** blanco, gris y rosa. Kicker «Tamar y David · Benidorm y alrededores» en `acento-texto`, foto real a la derecha y banda de precio gris con el «desde» en rosa justo bajo los botones (se ve entera a 1024×768). Sin ilustración en el hero.
+- **Negocios:** cabecera en `tinta` (frontmatter `tono: oscuro`, `precio: negocio`), botón principal blanco y «desde» en una tarjeta translúcida, sin rosa de superficie ni ilustración. Sobrio: lo que pesa es el precio con factura y la organización.
 - **Apartamentos:** intermedio. Cabecera blanca con el «desde» en rosa claro (`precio: vivienda`) y la sección «Sin que tengas que estar» en rosa claro con la ilustración (`<Seccion tono="rosa" sello>`).
 
 ## Componentes (M1.4)
@@ -77,15 +75,16 @@ Herramientas de diseño y auditoría (impeccable, web-design-guidelines, taste-s
 - **Pie** (`Footer.astro`), sobre `tinta` con el logo invertido:
   - Contacto (NAP de `src/data/business.ts`) y «En Benidorm te atiende» + wordmark blanco de Ti&Di, que enlaza a `/benidorm/` cuando exista.
   - Servicios, zonas y legales.
-  - Texto en `fondo`; hover y foco en `agua-clara`.
-- **WhatsApp flotante:** solo en móvil (`< md`). Círculo de 56 px en `tinta` con icono y anillo en `agua-clara`, para que se vea también sobre el pie. El pie deja 96 px abajo para que no tape nada.
+  - Texto en `fondo`; hover y foco en `rosa-claro`. © «Ti&Di · Limpiamos tu aire».
+- **WhatsApp en móvil:** solo `< md`. Barra opaca a todo el ancho abajo, con el botón «Escríbenos por WhatsApp» en `tinta` (antes era un círculo flotante que tapaba media palabra al hacer scroll). El pie deja 96 px abajo.
 - **Zonas de toque:** todo enlace o botón mide al menos 44 × 44 px (`min-h-11`), también las banderas y los enlaces del pie.
-- **Foco:** `outline` de 2 px en `acento-texto` con 2 px de separación; en el pie, `agua-clara`.
+- **Foco:** `outline` de 2 px en `acento-texto` con 2 px de separación; en el pie, `rosa-claro`.
 
 ## Home y bloques (M2.1)
 
-- **Cabecera de la home** (`src/templates/Home.astro`): H1, entradilla y tarjeta en `papel` con el «desde» en 4xl y el precio de lanzamiento en `calido`. Después, WhatsApp (en `tinta`) y teléfono (con borde). En móvil la tarjeta va antes de los botones y el precio se ve sin hacer scroll. Desde `lg`, la tarjeta pasa a la columna derecha.
+- **Cabecera de la home** (`src/templates/Home.astro`): kicker, H1, entradilla, WhatsApp (en `tinta`) y teléfono (con borde), y la banda de precio (`acento` + `tinta`, lanzamiento sin caja). En móvil el «desde» se ve sin hacer scroll. Desde `lg`, la foto real va en la columna derecha.
 - **Secciones** (`src/components/bloques/`): `h2` en 2xl–3xl y texto de 4xl como mucho. El fondo alterna entre `fondo` y `suave`. El bloque final de contacto va sobre `tinta`, con los botones invertidos.
+- **Segunda columna** (`<X slot="lado" />` dentro de `<Seccion>`): desde `lg`, foto, municipios o teléfono junto al texto, en la misma rejilla 4fr/3fr del hero, para no dejar media sección vacía. En móvil va después del texto.
 - **Tarjetas:** `papel`, esquinas de 16 px (`rounded-2xl`) y sin sombra.
 - **Pasos:** lista numerada con el número en un círculo `acento` de 36 px.
 - **Municipios:** chips en `papel` sobre `suave`.
@@ -96,7 +95,7 @@ Herramientas de diseño y auditoría (impeccable, web-design-guidelines, taste-s
 
 - **Cabecera** (`src/templates/Pagina.astro`): H1 y entradilla sobre `fondo`, sin tarjeta ni botones; la primera sección va en `suave`.
 - **Tabla de precios:** sobre `papel`, con el número de splits en la primera columna y casa y negocio a la derecha, con el IVA debajo de cada título. Cifras en 700 alineadas a la derecha y filas separadas por `tinta` al 15 %. Los suplementos van debajo, tras una franja en `suave`.
-- **Ejemplo de presupuesto:** dentro de una tarjeta, una línea por concepto y el total en 2xl. En casa, mientras dure el lanzamiento, el total con él en una banda `calido`.
+- **Ejemplo de presupuesto:** dentro de una tarjeta, una línea por concepto y el total en 2xl. En casa, mientras dure el lanzamiento, el total con él en una banda `rosa-claro`.
 
 ## Cómo lo hacemos (M2.3)
 
@@ -106,7 +105,7 @@ Herramientas de diseño y auditoría (impeccable, web-design-guidelines, taste-s
 ## Página del operador (M2.6)
 
 - **Plantilla `operador`** (`src/templates/Operador.astro`), para `/benidorm/` y las de futuros operadores (M7.2): la cabecera de la home con la tarjeta del operador en lugar del precio. Los datos salen de `src/data/operador.ts` y `business.ts`.
-- **Tarjeta del operador:** `papel` con una franja superior de 8 px en `calido`. Avatar redondo de 80 px con anillo `calido`, «En Benidorm te atiende» y el wordmark de Ti&Di debajo. Después, quiénes son, teléfono, horario y municipios. En móvil va entre la entradilla y los botones.
+- **Tarjeta del operador:** `papel` con una franja superior de 8 px en `rosa-claro`. Avatar redondo de 80 px con anillo `rosa-claro`, «En Benidorm te atiende» y el wordmark de Ti&Di debajo. Después, quiénes son, teléfono, horario y municipios. En móvil va entre la entradilla y los botones.
 - **Reseñas** (`Resenas`): tarjetas `papel` con el texto tal cual, nombre de pila y mes. Van dentro de la sección de trabajos y no salen mientras no haya.
 
 ## Páginas legales (M2.8)
@@ -159,6 +158,7 @@ Ya no se usa en la web desde el rediseño F; se conserva para el servicio si se 
 | `monograma.svg`                                                                 | Icono pequeño                                |
 | `png/avatar-512.png`, `png/avatar-128.webp`                                     | Avatar ilustrado (ficha, bloque de operador) |
 | `pareja.svg`                                                                    | Ilustración vectorial (sello en la web)      |
+| `og.html` → `public/og.png` (captura de 1200×630 con Playwright)                | Imagen por defecto al compartir              |
 | `monograma.svg` → `public/favicon.svg`, `public/favicon.ico`, `public/logo.png` | Favicon y logo de los datos estructurados    |
 
 ## Regenerar

@@ -25,8 +25,10 @@ const adicional = precio(lanzamiento.segment, "adicional");
 ---
 
 {lanzamientoVigente() && (
-  <p class:list={[plano ? "" : "rounded-xl bg-calido px-4 py-3 text-tinta"]}>
-    <strong class:list={["block font-bold", plano && "text-agua-clara"]}>
+  <p
+    class:list={[plano ? "" : "rounded-xl bg-rosa-claro px-4 py-3 text-tinta"]}
+  >
+    <strong class:list={["block font-bold", plano && "text-rosa-claro"]}>
       {t("launch.title")}
     </strong>
     {fill(t("launch.body"), {

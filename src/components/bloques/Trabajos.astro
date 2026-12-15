@@ -9,11 +9,13 @@ import { asLocale } from "../../lib/current-locale";
 // huecos); las secciones dedicadas se ocultan con <Seccion requiere>.
 const locale = asLocale(Astro.currentLocale);
 const t = useTranslations(locale);
-const sizes = "(min-width: 56rem) 27rem, 45vw";
+// En escritorio grande ocupa todo el ancho de la sección, no solo la
+// columna de lectura: es la mejor prueba del servicio.
+const sizes = "(min-width: 80rem) 35rem, (min-width: 56rem) 27rem, 45vw";
 ---
 
 {trabajos.length > 0 && (
-  <div class="grid gap-10">
+  <div class="grid gap-10 xl:w-[70rem]">
     {trabajos.map((trabajo) => (
       <figure>
         <div class="grid grid-cols-2 gap-3">

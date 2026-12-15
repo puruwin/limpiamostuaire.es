@@ -16,9 +16,9 @@ from PIL import Image, ImageDraw, ImageFont
 RAIZ = Path(__file__).resolve().parent.parent
 ASSETS = RAIZ / "src" / "assets"
 SALIDA = RAIZ / "public" / "og"
-FUENTE = RAIZ / "brand" / "fuentes" / "Figtree.ttf"
-TINTA = "#12313f"  # DESIGN.md
-FONDO = "#f7f3ec"
+FUENTE = RAIZ / "brand" / "fuentes" / "Fredoka.ttf"
+TINTA = "#413d42"  # DESIGN.md (gris de Ti&Di)
+FONDO = "#ffffff"
 W, H = 1200, 630
 
 TEXTOS = {
@@ -48,7 +48,7 @@ def cubrir(ruta, w, h):
 def fuente(tam):
     f = ImageFont.truetype(str(FUENTE), tam)
     try:
-        f.set_variation_by_name("Bold")
+        f.set_variation_by_name("SemiBold")
     except (OSError, ValueError):
         pass
     return f

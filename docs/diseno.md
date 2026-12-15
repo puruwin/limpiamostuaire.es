@@ -64,26 +64,31 @@ Corregido en el PR del rediseño:
 - Precio de la home por debajo del primer pantallazo en portátiles de 768 px
   de alto: entradilla y hueco más pequeños. A 1366×768 ya se ve la cifra.
 
-Abierto (no se arregla en este PR):
+Segunda tanda (David: «arregla todos», 15-12-2026):
 
-- **El precio sigue cortado a 1024×768** y la ilustración ocupa ~110 px de
-  alto solo por estar encima de la banda. Si el «desde» tiene que verse entero
-  en cualquier portátil, la ilustración sobra en el hero.
-- **Secciones de solo texto medio vacías en escritorio** («Qué incluye»,
-  «Dónde trabajamos», «Pide tu presupuesto»): la columna de lectura es de
-  34 rem y la otra mitad queda en blanco. Ya pasaba antes del rediseño.
-- **Antes/después pequeños en escritorio:** en la sección rosa de
-  apartamentos cada pareja ocupa unos 540 px de ancho y deja la mitad derecha
-  vacía. La mejor prueba del servicio se ve pequeña.
-- **Tokens con nombres que ya no dicen la verdad:** `calido` y `agua-clara`
-  valen lo mismo (rosa claro) y ninguno es cálido ni agua. Renombrarlos toca
-  todas las plantillas.
-- **Rosa en negocios:** el botón principal es rosa sobre gris. Es la marca,
-  pero para un hotel puede leerse blando; alternativa sobria, blanco sobre
-  gris con el rosa solo en detalles.
-- **La ilustración es IA vectorizada:** sirve de sello, pero el trazo
-  automático tiene formas irregulares que se notan a más de 200 px. Conviene
-  que la redibuje un ilustrador.
-- **Imágenes al compartir (og) y JSON-LD** siguen con la marca anterior.
-- **Botón flotante de WhatsApp** tapa texto al hacer scroll en móvil (taste,
-  `nav-covers`). Patrón común, pero tapa la última palabra de algunas líneas.
+- Ilustración fuera del hero: el «desde» se ve entero a 1024×768 y 1366×768.
+- Antes/después a todo el ancho de la sección en escritorio (unos 550 px cada
+  foto en lugar de 440).
+- Segunda columna en las secciones de solo texto (`slot="lado"`): foto en
+  «Qué incluye» y en las páginas con `<Foto>`, municipios en «Dónde
+  trabajamos», teléfono y horario en el bloque de contacto. Misma rejilla
+  4fr/3fr que el hero.
+- Negocios y bloques oscuros: botón principal blanco y «desde» translúcido, sin
+  rosa de superficie.
+- Tokens `calido` y `agua-clara` unificados en `rosa-claro`.
+- WhatsApp en móvil: barra opaca a todo el ancho en lugar del círculo que
+  tapaba texto.
+- `public/og.png` con Ti&Di, la pareja y el servicio; rótulos ANTES/DESPUÉS de
+  `public/og/` en Fredoka y gris de Ti&Di. `Organization` del JSON-LD como
+  Ti&Di (con `alternateName` «Limpiamos tu aire»); el `WebSite` conserva el
+  nombre del dominio. © del pie «Ti&Di · Limpiamos tu aire».
+- «+» de las preguntas en `acento-texto` (el rosa claro daba 2,2:1).
+- Enlace al formulario del bloque de contacto con zona de toque de 44 px.
+
+Sigue abierto:
+
+- **Trazos irregulares de la ilustración.** Se probó a revectorizarla con
+  ajustes más suaves y sale peor: funde el pelo de Tamar con la camiseta de
+  David. Solo lo arregla redibujarla a mano.
+- **Reglas de taste que no se siguen a propósito** (sección anterior): una
+  sección por pantalla, sin pies de foto, contraste AAA, acordeones abiertos.

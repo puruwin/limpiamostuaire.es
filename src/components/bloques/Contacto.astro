@@ -1,5 +1,5 @@
 ---
-import { whatsappTopic } from "../../data/business";
+import { business, telHref, whatsappTopic } from "../../data/business";
 import { useTranslations } from "../../i18n/ui";
 import { translationKeyAt, urlOf } from "../../lib/collection";
 import { asLocale } from "../../lib/current-locale";
@@ -33,10 +33,24 @@ const formHref =
     tono="oscuro"
     class="mt-6"
   />
-  <p>{t("footer.hours")}.</p>
   {formHref && (
     <p>
-      <a href={formHref}>{t("cta.form")}</a>
+      <a href={formHref} class="inline-flex min-h-11 items-center">
+        {t("cta.form")}
+      </a>
     </p>
   )}
+  {/* Al lado, el teléfono grande y el horario: lo que se busca al final. */}
+  <div slot="lado" class="rounded-3xl bg-fondo/5 p-6 sm:p-8">
+    <p class="text-sm font-semibold text-rosa-claro">{t("operator.phone")}</p>
+    <p class="mt-1 font-display text-3xl font-semibold sm:text-4xl">
+      <a href={telHref()} class="no-underline hover:underline">
+        {business.phone.display}
+      </a>
+    </p>
+    <p class="mt-6 text-sm font-semibold text-rosa-claro">
+      {t("operator.hours")}
+    </p>
+    <p class="mt-1">{t("footer.hours")}</p>
+  </div>
 </Seccion>

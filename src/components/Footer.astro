@@ -41,7 +41,7 @@ const year = new Date().getFullYear();
 
 // Sobre tinta: texto en fondo y enlaces con zona de toque de 44 px.
 const linkClass =
-  "inline-flex min-h-11 items-center underline-offset-4 hover:text-agua-clara hover:underline";
+  "inline-flex min-h-11 items-center underline-offset-4 hover:text-rosa-claro hover:underline";
 ---
 
 <footer class="pie bg-tinta pb-24 text-fondo md:pb-0">
@@ -86,7 +86,7 @@ const linkClass =
         href={operadorUrl}
         class="mt-8 inline-flex items-center gap-4 rounded-2xl underline-offset-4 [&[href]]:hover:underline"
       >
-        <span class="grid size-24 shrink-0 place-items-center overflow-hidden rounded-full bg-calido">
+        <span class="grid size-24 shrink-0 place-items-center overflow-hidden rounded-full bg-rosa-claro">
           <Pareja class="mt-3 h-auto w-28 max-w-none" aria-hidden="true" />
         </span>
         <span class="font-display font-semibold">{equipo}</span>
@@ -132,7 +132,7 @@ const linkClass =
         </nav>
       )}
       <p class="py-3">
-        © {year} {business.brand}
+        © {year} {business.operator} · {business.brand}
       </p>
     </div>
   </div>
@@ -141,6 +141,6 @@ const linkClass =
 <style>
   /* Foco visible sobre tinta. */
   .pie :focus-visible {
-    outline-color: var(--color-agua-clara);
+    outline-color: var(--color-rosa-claro);
   }
 </style>

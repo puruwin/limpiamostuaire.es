@@ -16,18 +16,17 @@
   --color-acento: #f397a5;
   /* Rosa oscuro para texto y enlaces sobre blanco (5,1:1). */
   --color-acento-texto: #b8475a;
-  /* Rosa claro: bloques de color; texto gris encima (6,9:1). */
-  --color-calido: #f7c2cb;
+  /* Rosa claro: bloques de color con texto gris encima (6,9:1) y, sobre
+     gris, enlaces, hover y foco (6,9:1). */
+  --color-rosa-claro: #f7c2cb;
   --color-fondo: #ffffff;
   /* Superficie neutra cálida para tarjetas y menú activo. */
   --color-suave: #f4eff1;
-  /* Rosa claro sobre gris (6,9:1): enlaces y foco en el pie y bloques oscuros. */
-  --color-agua-clara: #f7c2cb;
   --color-papel: #ffffff;
 }
 
 /* Foco visible en todo el sitio (DESIGN.md#componentes). El pie, sobre tinta,
-   lo cambia a agua-clara. */
+   lo cambia a rosa-claro. */
 :focus-visible {
   outline: 2px solid var(--color-acento-texto);
   outline-offset: 2px;
@@ -138,13 +137,13 @@ html {
     margin-top: 1rem;
   }
 
-  /* Bloques sobre tinta: enlaces y foco en agua-clara. */
+  /* Bloques sobre tinta: enlaces y foco en rosa-claro. */
   .seccion-tinta :where(p a, li a) {
-    color: var(--color-agua-clara);
+    color: var(--color-rosa-claro);
   }
 
   .seccion-tinta :focus-visible {
-    outline-color: var(--color-agua-clara);
+    outline-color: var(--color-rosa-claro);
   }
 
   /* Safari pinta el triángulo del <summary> aunque lleve list-none. */
