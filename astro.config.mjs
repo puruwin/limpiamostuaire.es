@@ -48,6 +48,24 @@ export default defineConfig({
         ],
       },
     },
+    // Fredoka variable: titulares y marca Ti&Di (wordmark), misma fuente.
+    {
+      provider: fontProviders.local(),
+      name: "Fredoka",
+      cssVariable: "--font-fredoka",
+      fallbacks: ["system-ui", "sans-serif"],
+      options: {
+        variants: [
+          {
+            weight: "300 700",
+            style: "normal",
+            src: [
+              "./node_modules/@fontsource-variable/fredoka/files/fredoka-latin-wght-normal.woff2",
+            ],
+          },
+        ],
+      },
+    },
   ],
   env: {
     schema: {

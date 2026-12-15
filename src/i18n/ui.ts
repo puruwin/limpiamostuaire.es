@@ -192,6 +192,8 @@ const es = {
 
   "areas.label": "Municipios donde trabajamos",
 
+  "footer.team": "{team}, de Ti&Di, en {locality}",
+  "home.kicker": "{team} · {locality} y alrededores",
   "operator.servedBy": "En {locality} te atiende",
   "operator.team": "Somos",
   "operator.phone": "Teléfono y WhatsApp",
@@ -403,6 +405,8 @@ const en = {
 
   "areas.label": "Towns we cover",
 
+  "footer.team": "{team}, from Ti&Di, in {locality}",
+  "home.kicker": "{team} · {locality} and nearby towns",
   "operator.servedBy": "In {locality}, your local team is",
   "operator.team": "We are",
   "operator.phone": "Phone and WhatsApp",

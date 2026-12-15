@@ -1,10 +1,10 @@
 ---
-import Logo from "../../brand/limpiamostuaire/logo-horizontal-invertido.svg";
+import Pareja from "../../brand/tidi/pareja.svg";
 import { business, telHref } from "../data/business";
 import { operador } from "../data/operador";
 import type { Locale } from "../i18n/locales";
 import { useTranslations } from "../i18n/ui";
-import { fill } from "../lib/format";
+import { fill, lista } from "../lib/format";
 import { existingLinks, urlOf } from "../lib/collection";
 
 interface Props {
@@ -31,17 +31,32 @@ const legal = await existingLinks(locale, [
 const operadorUrl = await urlOf(locale, operador.pagina);
 const formUrl = await urlOf(locale, "contacto");
 const TidiWordmark = operador.wordmarkBlanco;
+// Enlace a la página del operador si existe en el idioma; si no, texto.
+const Equipo = operadorUrl ? "a" : "p";
+const equipo = fill(t("footer.team"), {
+  team: lista(locale, operador.equipo),
+  locality: operador.localidad,
+});
 const year = new Date().getFullYear();
 
 // Sobre tinta: texto en fondo y enlaces con zona de toque de 44 px.
 const linkClass =
-  "inline-flex min-h-11 items-center underline-offset-4 hover:text-agua-clara hover:underline";
+  "inline-flex min-h-11 items-center underline-offset-4 hover:text-rosa-claro hover:underline";
 ---
 
 <footer class="pie bg-tinta pb-24 text-fondo md:pb-0">
   <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-3">
     <div>
-      <Logo class="h-7 w-auto" />
+      {/* Marca paraguas y servicio, como en la cabecera. */}
+      <p class="flex items-center gap-3">
+        <TidiWordmark class="h-8 w-auto" aria-label={operador.nombre} />
+        <span
+          class="border-l-2 border-acento pl-3 font-display font-semibold"
+          translate="no"
+        >
+          {business.brand}
+        </span>
+      </p>
       <h2 class="mt-6 text-base font-bold">{t("footer.contact")}</h2>
       <address class="mt-2 not-italic">
         <p class="sr-only">{business.brand}</p>
@@ -65,22 +80,17 @@ const linkClass =
         <p class="mt-2">{t("footer.hours")}</p>
         <p>{`${business.locality} (${business.region})`}</p>
       </address>
-      <p class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span>
-          {fill(t("operator.servedBy"), { locality: operador.localidad })}
+      {/* La ilustración de la pareja es sello de marca (DESIGN.md), nunca en
+          lugar de una foto real. Lleva a la página del operador. */}
+      <Equipo
+        href={operadorUrl}
+        class="mt-8 inline-flex items-center gap-4 rounded-2xl underline-offset-4 [&[href]]:hover:underline"
+      >
+        <span class="grid size-24 shrink-0 place-items-center overflow-hidden rounded-full bg-rosa-claro">
+          <Pareja class="mt-3 h-auto w-28 max-w-none" aria-hidden="true" />
         </span>
-        {operadorUrl ? (
-          <a
-            href={operadorUrl}
-            aria-label={operador.nombre}
-            class="inline-flex min-h-11 items-center rounded"
-          >
-            <TidiWordmark class="h-6 w-auto" />
-          </a>
-        ) : (
-          <TidiWordmark class="h-6 w-auto" />
-        )}
-      </p>
+        <span class="font-display font-semibold">{equipo}</span>
+      </Equipo>
     </div>
 
     {pages.length > 0 && (
@@ -122,7 +132,7 @@ const linkClass =
         </nav>
       )}
       <p class="py-3">
-        © {year} {business.brand}
+        © {year} {business.operator} · {business.brand}
       </p>
     </div>
   </div>
@@ -131,6 +141,6 @@ const linkClass =
 <style>
   /* Foco visible sobre tinta. */
   .pie :focus-visible {
-    outline-color: var(--color-agua-clara);
+    outline-color: var(--color-rosa-claro);
   }
 </style>

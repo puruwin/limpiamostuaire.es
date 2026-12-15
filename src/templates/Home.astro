@@ -6,15 +6,25 @@ import PrecioDesde from "../components/bloques/PrecioDesde.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
 import { fotos } from "../data/fotos";
+import { operador } from "../data/operador";
+import { useTranslations } from "../i18n/ui";
+import { fill, lista } from "../lib/format";
 
-// Home: cabecera con H1, entradilla, «desde» y botones, todo a la vista sin
-// hacer scroll en móvil; la foto de portada va después, a todo el ancho. Debajo, los bloques del .mdx (src/components/bloques/).
+// Home (dirección F, DESIGN.md): a la izquierda quién viene, H1, entradilla,
+// botones y la banda de precio; a la derecha, una foto real de un trabajo. En móvil, H1, «desde» y
+// botones quedan a la vista sin hacer scroll y la foto va después. Debajo,
+// los bloques del .mdx (src/components/bloques/).
 interface Props {
   page: CollectionEntry<"pages">;
 }
 
 const { page } = Astro.props;
 const { locale, title, description, h1, lead, translationKey } = page.data;
+const t = useTranslations(locale);
+const quien = fill(t("home.kicker"), {
+  team: lista(locale, operador.equipo),
+  locality: operador.localidad,
+});
 ---
 
 <BaseLayout
@@ -24,25 +34,44 @@ const { locale, title, description, h1, lead, translationKey } = page.data;
   translationKey={translationKey}
 >
   <section class="bg-fondo">
-    <div class="mx-auto grid max-w-6xl gap-6 px-4 pt-6 pb-12 sm:pt-10 lg:grid-cols-[3fr_2fr] lg:gap-x-12 lg:py-16">
-      <div>
-        <h1 class="text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl">
-          {h1}
-        </h1>
-        {lead && <p class="mt-4 text-lg sm:text-xl">{lead}</p>}
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 pt-6 pb-12 sm:pt-10 lg:grid-cols-[4fr_3fr] lg:gap-x-12 lg:pt-12 lg:pb-16">
+      <div class="flex flex-col gap-6">
+        <div>
+          <p class="font-display text-lg font-semibold text-acento-texto">
+            {quien}
+          </p>
+          <h1 class="mt-3 text-4xl leading-none font-bold sm:text-5xl xl:text-6xl">
+            {h1}
+          </h1>
+          {lead && (
+            <p class="mt-5 max-w-[34rem] text-lg sm:text-xl lg:text-lg xl:text-xl">
+              {lead}
+            </p>
+          )}
+        </div>
+        <Botones locale={locale} translationKey={translationKey} />
+        {/* Banda de precio: el «desde» a la vista sin hacer scroll. */}
+        <div class="lg:mt-auto">
+          <div class="relative">
+            <div class="relative grid overflow-hidden rounded-3xl bg-tinta text-fondo sm:grid-cols-[auto_1fr]">
+              <div class="bg-acento px-6 py-5 text-tinta">
+                <PrecioDesde locale={locale} segment="vivienda" />
+              </div>
+              <div class="flex items-center px-6 py-5 empty:hidden">
+                <Lanzamiento locale={locale} plano />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="space-y-3 self-start rounded-2xl bg-papel p-5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center lg:p-6">
-        <PrecioDesde locale={locale} segment="vivienda" />
-        <Lanzamiento locale={locale} />
-      </div>
-      <Botones locale={locale} translationKey={translationKey} />
       <Image
         src={fotos.portada.src}
         alt={fotos.portada.alt[locale]}
         widths={[480, 960, 1440]}
-        sizes="(min-width: 72rem) 70rem, calc(100vw - 2rem)"
+        fetchpriority="high"
+        sizes="(min-width: 64rem) 960px, calc(100vw - 2rem)"
         loading="eager"
-        class="aspect-[4/3] w-full rounded-2xl object-cover sm:aspect-[2/1] lg:col-span-2"
+        class="aspect-[4/3] w-full rounded-3xl object-cover lg:aspect-auto lg:h-full lg:max-h-[46rem] lg:rounded-b-none"
       />
     </div>
   </section>

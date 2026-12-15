@@ -1,15 +1,21 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import Botones from "../components/bloques/Botones.astro";
+import PrecioDesde from "../components/bloques/PrecioDesde.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 // Página interior hecha de bloques (.mdx): H1 y entradilla, y debajo las
-// secciones de src/components/bloques/, a todo el ancho.
+// secciones de src/components/bloques/, a todo el ancho. Con `tono: oscuro`
+// la cabecera va en el gris de Ti&Di (negocios, DESIGN.md#tono-por-cliente);
+// con `precio`, lleva el «desde» del segmento y los botones.
 interface Props {
   page: CollectionEntry<"pages">;
 }
 
 const { page } = Astro.props;
-const { locale, title, description, h1, lead, translationKey } = page.data;
+const { locale, title, description, h1, lead, translationKey, tono, precio } =
+  page.data;
+const oscuro = tono === "oscuro";
 ---
 
 <BaseLayout
@@ -18,12 +24,40 @@ const { locale, title, description, h1, lead, translationKey } = page.data;
   description={description}
   translationKey={translationKey}
 >
-  <section class="bg-fondo">
-    <div class="mx-auto max-w-6xl px-4 pt-6 pb-10 sm:pt-10 lg:pt-16">
-      <h1 class="max-w-4xl text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl">
-        {h1}
-      </h1>
-      {lead && <p class="mt-4 max-w-3xl text-lg sm:text-xl">{lead}</p>}
+  <section
+    class:list={[oscuro ? "seccion-tinta bg-tinta text-fondo" : "bg-fondo"]}
+  >
+    <div
+      class:list={[
+        "mx-auto max-w-6xl px-4 pt-6 pb-10 sm:pt-10 lg:pt-16",
+        precio &&
+          "grid gap-8 lg:grid-cols-[3fr_1fr] lg:items-end lg:gap-x-12 lg:pb-16",
+      ]}
+    >
+      <div>
+        <h1 class="max-w-4xl text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl">
+          {h1}
+        </h1>
+        {lead && <p class="mt-4 max-w-3xl text-lg sm:text-xl">{lead}</p>}
+        {precio && (
+          <Botones
+            locale={locale}
+            translationKey={translationKey}
+            tono={oscuro ? "oscuro" : "claro"}
+            class="mt-8"
+          />
+        )}
+      </div>
+      {precio && (
+        <div
+          class:list={[
+            "self-start rounded-3xl px-6 py-5 lg:self-end",
+            oscuro ? "bg-fondo/10 text-fondo" : "bg-rosa-claro text-tinta",
+          ]}
+        >
+          <PrecioDesde locale={locale} segment={precio} />
+        </div>
+      )}
     </div>
   </section>
   <slot />
