@@ -158,6 +158,8 @@ const es = {
   "quoteResult.home": "Ir al inicio",
 
   "price.from": "Desde",
+  "price.moreSplits":
+    "2 splits {two} · 3 splits {three} · cada uno más {extra}. Todo con IVA.",
   "price.perSplit": "por split",
   "price.vatIncluded": "IVA incluido",
   "price.plusVat": "+ IVA, con factura",
@@ -370,6 +372,8 @@ const en = {
   "quoteResult.home": "Go to the home page",
 
   "price.from": "From",
+  "price.moreSplits":
+    "2 split units {two} · 3 units {three} · each extra one {extra}. VAT included.",
   "price.perSplit": "per split unit",
   "price.vatIncluded": "VAT included",
   "price.plusVat": "+ VAT, with invoice",

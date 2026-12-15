@@ -6,9 +6,10 @@ import PrecioDesde from "../components/bloques/PrecioDesde.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
 import { fotos } from "../data/fotos";
+import { lanzamientoVigente, precio } from "../data/tarifa";
 import { operador } from "../data/operador";
 import { useTranslations } from "../i18n/ui";
-import { fill, lista } from "../lib/format";
+import { euros, fill, lista } from "../lib/format";
 
 // Home (dirección F, DESIGN.md): a la izquierda quién viene, H1, entradilla,
 // botones y la banda de precio; a la derecha, una foto real de un trabajo. En móvil, H1, «desde» y
@@ -21,6 +22,13 @@ interface Props {
 const { page } = Astro.props;
 const { locale, title, description, h1, lead, translationKey } = page.data;
 const t = useTranslations(locale);
+// Mientras dura el lanzamiento, la banda lo anuncia; después, los precios
+// de 2 y 3 splits en casa (src/data/tarifa.ts), para que no quede media vacía.
+const masSplits = fill(t("price.moreSplits"), {
+  two: euros(locale, precio("vivienda", 2).price),
+  three: euros(locale, precio("vivienda", 3).price),
+  extra: euros(locale, precio("vivienda", "adicional").price),
+});
 const quien = fill(t("home.kicker"), {
   team: lista(locale, operador.equipo),
   locality: operador.localidad,
@@ -58,7 +66,11 @@ const quien = fill(t("home.kicker"), {
                 <PrecioDesde locale={locale} segment="vivienda" />
               </div>
               <div class="flex items-center px-6 py-5 empty:hidden">
-                <Lanzamiento locale={locale} plano />
+                {lanzamientoVigente() ? (
+                  <Lanzamiento locale={locale} plano />
+                ) : (
+                  <p>{masSplits}</p>
+                )}
               </div>
             </div>
           </div>
