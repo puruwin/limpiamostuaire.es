@@ -43,6 +43,8 @@ const umamiWebsiteId = PUBLIC_UMAMI_WEBSITE_ID?.trim();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Barra del navegador del color de la cabecera (fondo). */}
+    <meta name="theme-color" content="#f7f3ec" />
     {
       /* Solo SITE_ENV=production es indexable (docs/despliegue.md#indexación). */
       (!isIndexable || noindex) && (
@@ -80,7 +82,7 @@ const umamiWebsiteId = PUBLIC_UMAMI_WEBSITE_ID?.trim();
       )
     }
   </head>
-  <body class="flex min-h-screen flex-col bg-fondo font-sans text-tinta antialiased">
+  <body class="flex min-h-svh flex-col bg-fondo font-sans text-tinta antialiased">
     <a
       href="#contenido"
       class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:z-50 focus:left-2 focus:rounded focus:bg-papel focus:px-4 focus:py-2"
