@@ -24,11 +24,50 @@
   outline-offset: 2px;
 }
 
+/* Móvil (skill mobile-native). Sin el destello gris de iOS y Android al
+   tocar; a cambio, cada control responde al pulsarlo (:active). Sin la espera
+   del doble toque en los controles y sin seleccionar el texto de un botón al
+   mantenerlo pulsado. No se toca overscroll: es un documento y tirar para
+   recargar es lo esperado. */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, summary, label, input, select, textarea) {
+  touch-action: manipulation;
+}
+
+:where(button, summary) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+:where(a, button, summary):active {
+  opacity: 0.75;
+}
+
+/* Tipografía (skill impeccable, typeset): titulares equilibrados y sin
+   palabras sueltas en la última línea del texto. */
+:where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+:where(p, li, dd, figcaption, summary) {
+  text-wrap: pretty;
+}
+
 /* Texto de los bloques de las páginas .mdx (src/components/bloques/
    Seccion.astro). En la capa components, para que las utilidades ganen. */
 @layer components {
   .prosa > * + * {
     margin-top: 1rem;
+  }
+
+  /* Línea de lectura de unos 75 caracteres de Figtree (en ch saldrían
+     ~100, porque el «0» es más ancho que la letra media); tablas y fotos
+     siguen con el ancho del bloque. */
+  .prosa > :where(p, ul, ol) {
+    max-width: 34rem;
   }
 
   .prosa :where(ul) {
