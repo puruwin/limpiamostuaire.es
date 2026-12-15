@@ -31,26 +31,25 @@ const tonos = {
 
 {visible && (
   <section id={id} aria-labelledby={`${id}-titulo`} class={tonos[tono]}>
-    <div
-      class:list={[
-        "mx-auto max-w-6xl px-4 py-12 sm:py-16",
-        sello && "grid gap-8 lg:grid-cols-[1fr_16rem] lg:gap-x-12",
-      ]}
-    >
-      <div>
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+      <div
+        class:list={[
+          sello && "flex max-w-[38rem] items-end justify-between gap-6",
+        ]}
+      >
         <h2 id={`${id}-titulo`} class="text-2xl font-bold sm:text-3xl">
           {titulo}
         </h2>
-        <div class="prosa mt-6 max-w-4xl">
-          <slot />
-        </div>
+        {sello && (
+          <Pareja
+            class="-mb-2 h-24 w-auto shrink-0 sm:h-32 lg:h-40"
+            aria-hidden="true"
+          />
+        )}
       </div>
-      {sello && (
-        <Pareja
-          class="order-first h-32 w-auto justify-self-start sm:h-40 lg:order-none lg:h-auto lg:w-full lg:self-start"
-          aria-hidden="true"
-        />
-      )}
+      <div class="prosa mt-6 max-w-4xl">
+        <slot />
+      </div>
     </div>
   </section>
 )}

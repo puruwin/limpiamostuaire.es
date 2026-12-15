@@ -48,3 +48,16 @@ const posters = await Promise.all(
     </div>
   </div>
 )}
+
+<script>
+  // Con «reducir movimiento» los vídeos no arrancan solos: se quedan en el
+  // póster y se reproducen con sus controles.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const video of document.querySelectorAll<HTMLVideoElement>(
+      "video[autoplay]",
+    )) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    }
+  }
+</script>

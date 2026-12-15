@@ -58,9 +58,14 @@ html {
 /* Tipografía (skill impeccable, typeset): titulares equilibrados y sin
    palabras sueltas en la última línea del texto. */
 :where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+/* Fredoka solo en h1 y h2: en tarjetas, preguntas y tablas (h3) la redonda a
+   tamaño pequeño resta seriedad, sobre todo en negocios. */
+:where(h1, h2) {
   font-family: var(--font-display);
   font-weight: 600;
-  text-wrap: balance;
 }
 
 :where(p, li, dd, figcaption, summary) {

@@ -47,6 +47,10 @@ Los nombres de los tokens se mantienen de la paleta anterior para no tocar cada 
 
 Contrastes: `tinta`/blanco 10,6:1 · `tinta`/`suave` 9,4:1 · `tinta`/`acento` 4,96:1 · `tinta`/`calido` 6,9:1 · `acento-texto`/blanco 5,1:1 · `calido`/`tinta` 6,9:1 · `acento`/blanco 2,2:1 · `acento-texto`/`suave` 4,5:1 (por eso nunca texto).
 
+## Proceso
+
+Herramientas de diseño y auditoría (impeccable, web-design-guidelines, taste-skill como auditor, awesome-design-md como referencia) y la auditoría del rediseño F en [`docs/diseno.md`](docs/diseno.md).
+
 ## Tipografía
 
 - **Fredoka** (OFL, variable 300–700, `@fontsource-variable/fredoka`): titulares h1–h3 en 600/700, el nombre del servicio junto al logo y el kicker de la home. Es la letra del wordmark de Ti&Di.

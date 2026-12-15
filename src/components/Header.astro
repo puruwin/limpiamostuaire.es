@@ -49,13 +49,14 @@ const menu = await existingLinks(locale, [
     {/* Marca paraguas Ti&Di y el servicio, Limpiamos tu aire (DESIGN.md). */}
     <a
       href={pagePath(locale, "")}
-      aria-label={`${business.brand}, ${business.operator}`}
+      aria-label={`${business.operator}, ${business.brand}`}
       class="mr-auto inline-flex min-h-11 items-center gap-3 rounded"
     >
       <Logo class="h-7 w-auto sm:h-9" aria-hidden="true" />
       <span
-        class="border-l-2 border-acento pl-3 font-display text-sm leading-tight font-semibold sm:text-base"
+        class="border-l-2 border-acento pl-3 font-display text-sm leading-tight font-semibold sm:text-base lg:max-xl:hidden"
         aria-hidden="true"
+        translate="no"
       >
         {business.brand}
       </span>
@@ -73,7 +74,7 @@ const menu = await existingLinks(locale, [
               <a
                 href={item.url}
                 aria-current={item.key === translationKey ? "page" : undefined}
-                class="flex min-h-11 items-center rounded-full px-3 font-medium hover:bg-suave aria-[current=page]:bg-suave aria-[current=page]:font-bold"
+                class="flex min-h-11 items-center rounded-full px-3 font-medium whitespace-nowrap hover:bg-suave aria-[current=page]:bg-suave aria-[current=page]:font-bold"
               >
                 {t(`nav.${item.key}`)}
               </a>
@@ -129,7 +130,7 @@ const menu = await existingLinks(locale, [
 </style>
 
 <script>
-  // Abrir y cerrar el menú en móvil. Es el único JS del sitio.
+  // Abrir y cerrar el menú en móvil.
   const button =
     document.querySelector<HTMLButtonElement>("[data-menu-button]");
   const menu = document.getElementById("menu-principal");

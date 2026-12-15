@@ -42,17 +42,21 @@ const quien = fill(t("home.kicker"), {
           <p class="font-display text-lg font-semibold text-acento-texto">
             {quien}
           </p>
-          <h1 class="mt-3 text-4xl leading-none font-bold sm:text-5xl lg:text-6xl">
+          <h1 class="mt-3 text-4xl leading-none font-bold sm:text-5xl xl:text-6xl">
             {h1}
           </h1>
-          {lead && <p class="mt-5 max-w-[34rem] text-lg sm:text-xl">{lead}</p>}
+          {lead && (
+            <p class="mt-5 max-w-[34rem] text-lg sm:text-xl lg:text-lg xl:text-xl">
+              {lead}
+            </p>
+          )}
         </div>
         <Botones locale={locale} translationKey={translationKey} />
         {/* Banda de precio; la pareja asoma por encima (sello de marca). */}
-        <div class="mt-24 sm:mt-32 lg:mt-auto lg:pt-36">
+        <div class="mt-24 sm:mt-32 lg:mt-auto lg:pt-24">
           <div class="relative">
             <Pareja
-              class="absolute right-4 bottom-[calc(100%-0.75rem)] h-28 w-auto sm:h-36"
+              class="absolute right-4 bottom-[calc(100%-0.75rem)] h-28 w-auto sm:h-36 lg:h-28 xl:h-36"
               aria-hidden="true"
             />
             <div class="relative grid overflow-hidden rounded-3xl bg-tinta text-fondo sm:grid-cols-[auto_1fr]">
@@ -60,7 +64,7 @@ const quien = fill(t("home.kicker"), {
                 <PrecioDesde locale={locale} segment="vivienda" />
               </div>
               <div class="flex items-center px-6 py-5 empty:hidden">
-                <Lanzamiento locale={locale} />
+                <Lanzamiento locale={locale} plano />
               </div>
             </div>
           </div>
@@ -70,7 +74,8 @@ const quien = fill(t("home.kicker"), {
         src={fotos.portada.src}
         alt={fotos.portada.alt[locale]}
         widths={[480, 960, 1440]}
-        sizes="(min-width: 72rem) 30rem, (min-width: 64rem) 42vw, calc(100vw - 2rem)"
+        fetchpriority="high"
+        sizes="(min-width: 64rem) 960px, calc(100vw - 2rem)"
         loading="eager"
         class="aspect-[4/3] w-full rounded-3xl object-cover lg:aspect-auto lg:h-full lg:max-h-[46rem] lg:rounded-b-none"
       />

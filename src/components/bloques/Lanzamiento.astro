@@ -11,16 +11,24 @@ import { diaYMes, euros, fill } from "../../lib/format";
 interface Props {
   locale?: Locale;
   detalle?: boolean;
+  /** Sin caja, para ir dentro de otra superficie (banda de precio de la home). */
+  plano?: boolean;
 }
 
-const { locale = asLocale(Astro.currentLocale), detalle = false } = Astro.props;
+const {
+  locale = asLocale(Astro.currentLocale),
+  detalle = false,
+  plano = false,
+} = Astro.props;
 const t = useTranslations(locale);
 const adicional = precio(lanzamiento.segment, "adicional");
 ---
 
 {lanzamientoVigente() && (
-  <p class="rounded-xl bg-calido px-4 py-3 text-tinta">
-    <strong class="block font-bold">{t("launch.title")}</strong>
+  <p class:list={[plano ? "" : "rounded-xl bg-calido px-4 py-3 text-tinta"]}>
+    <strong class:list={["block font-bold", plano && "text-agua-clara"]}>
+      {t("launch.title")}
+    </strong>
     {fill(t("launch.body"), {
       price: euros(locale, lanzamiento.price),
       date: diaYMes(locale, lanzamiento.hasta),

@@ -37,7 +37,7 @@ Que alguien de la zona encuentre el servicio (en Google, en el mapa o por recome
 
 ## Capabilities and Constraints
 
-- Sitio estático Astro + TypeScript strict + Tailwind, en un VPS con Caddy; endpoint Node en `server/`. JS mínimo: el menú móvil y el formulario. Nada de librerías de UI ni de animación.
+- Sitio estático Astro + TypeScript strict + Tailwind, en un VPS con Caddy; endpoint Node en `server/`. JS mínimo: el menú móvil, el formulario y pausar los vídeos con «reducir movimiento». Nada de librerías de UI ni de animación.
 - Rendimiento: objetivo Lighthouse móvil ≥ 95 (no está en el CI). Fuentes Figtree y Fredoka autoalojadas; vídeos con póster y carga diferida; el primer pantallazo es texto o imagen ligera, nunca vídeo.
 - Dos idiomas con paridad: ES en la raíz y EN en `/en/`. EN adapta, pero no dice nada que no diga ES.
 - Sin modo oscuro.
