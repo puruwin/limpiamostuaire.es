@@ -158,12 +158,20 @@ const es = {
   "quoteResult.home": "Ir al inicio",
 
   "price.from": "Desde",
+  "price.moreSplits":
+    "2 splits {two} · 3 splits {three} · cada uno más {extra}. Todo con IVA.",
   "price.perSplit": "por split",
   "price.vatIncluded": "IVA incluido",
   "price.plusVat": "+ IVA, con factura",
   "price.home": "En casa",
   "price.business": "En negocios",
   "launch.title": "Precio de lanzamiento",
+  "launch.bar":
+    "Precio de lanzamiento: {price} un split en casa hasta el {date}",
+  "launch.detail": "1 split en casa, IVA incluido, hasta el {date}",
+  "launch.then":
+    "Después: 1 split {one} · 2 splits {two} · 3 splits {three}. IVA incluido.",
+  "launch.barShort": "Lanzamiento: {price} un split en casa",
   "launch.body": "{price} un split en casa, IVA incluido, hasta el {date}.",
   "launch.more":
     "Si limpiamos más de uno en la misma visita, cada uno de los demás sale a {price}.",
@@ -370,12 +378,19 @@ const en = {
   "quoteResult.home": "Go to the home page",
 
   "price.from": "From",
+  "price.moreSplits":
+    "2 split units {two} · 3 units {three} · each extra one {extra}. VAT included.",
   "price.perSplit": "per split unit",
   "price.vatIncluded": "VAT included",
   "price.plusVat": "+ VAT, with invoice",
   "price.home": "At home",
   "price.business": "For businesses",
   "launch.title": "Launch price",
+  "launch.bar": "Launch price: {price} for one split unit at home until {date}",
+  "launch.detail": "1 split unit at home, VAT included, until {date}",
+  "launch.then":
+    "After that: 1 unit {one} · 2 units {two} · 3 units {three}. VAT included.",
+  "launch.barShort": "Launch price: {price} for one split unit",
   "launch.body":
     "{price} for one split unit at home, VAT included, until {date}.",
   "launch.more":

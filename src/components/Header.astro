@@ -3,9 +3,11 @@ import Logo from "../../brand/tidi/wordmark.svg";
 import Icon from "./Icon.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import { business, telHref, whatsappHref } from "../data/business";
+import { lanzamiento, lanzamientoVigente } from "../data/tarifa";
 import type { Locale } from "../i18n/locales";
 import { useTranslations } from "../i18n/ui";
-import { existingLinks } from "../lib/collection";
+import { existingLinks, urlOf } from "../lib/collection";
+import { diaYMes, euros, fill } from "../lib/format";
 import { pagePath } from "../lib/pages";
 import { contactAttrs } from "../lib/umami";
 
@@ -16,6 +18,18 @@ interface Props {
 
 const { locale, translationKey } = Astro.props;
 const t = useTranslations(locale);
+// Aviso del precio de lanzamiento en todas las páginas mientras dure; lleva a
+// la tarifa. Desaparece solo en el primer build tras la fecha.
+const aviso = lanzamientoVigente()
+  ? fill(t("launch.bar"), {
+      price: euros(locale, lanzamiento.price),
+      date: diaYMes(locale, lanzamiento.hasta),
+    })
+  : undefined;
+const avisoCorto = lanzamientoVigente()
+  ? fill(t("launch.barShort"), { price: euros(locale, lanzamiento.price) })
+  : undefined;
+const preciosUrl = aviso ? await urlOf(locale, "precios") : undefined;
 
 // Menú principal. Solo salen las páginas que ya existen en el idioma; el
 // resto (conductos, apartamentos, legales) va en el pie.
@@ -28,6 +42,21 @@ const menu = await existingLinks(locale, [
 ]);
 ---
 
+{aviso && (
+  <p class="bg-acento text-center text-sm font-semibold text-tinta">
+    {preciosUrl ? (
+      <a
+        href={preciosUrl}
+        class="inline-flex min-h-11 items-center px-4 underline-offset-4 hover:underline"
+      >
+        <span class="sm:hidden">{avisoCorto} →</span>
+        <span class="hidden sm:inline">{aviso} →</span>
+      </a>
+    ) : (
+      <span class="inline-flex min-h-11 items-center px-4">{aviso}</span>
+    )}
+  </p>
+)}
 <header class="border-b border-tinta/10 bg-fondo">
   {/* Franja superior: teléfono e idioma, siempre a la vista. */}
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 text-sm">

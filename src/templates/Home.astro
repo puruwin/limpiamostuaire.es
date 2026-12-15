@@ -1,14 +1,14 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import Botones from "../components/bloques/Botones.astro";
-import Lanzamiento from "../components/bloques/Lanzamiento.astro";
 import PrecioDesde from "../components/bloques/PrecioDesde.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
 import { fotos } from "../data/fotos";
+import { desde, lanzamiento, lanzamientoVigente, precio } from "../data/tarifa";
 import { operador } from "../data/operador";
 import { useTranslations } from "../i18n/ui";
-import { fill, lista } from "../lib/format";
+import { diaYMes, euros, fill, lista } from "../lib/format";
 
 // Home (dirección F, DESIGN.md): a la izquierda quién viene, H1, entradilla,
 // botones y la banda de precio; a la derecha, una foto real de un trabajo. En móvil, H1, «desde» y
@@ -21,6 +21,15 @@ interface Props {
 const { page } = Astro.props;
 const { locale, title, description, h1, lead, translationKey } = page.data;
 const t = useTranslations(locale);
+// Mientras dura el lanzamiento, la banda lo anuncia; después, los precios
+// de 2 y 3 splits en casa (src/data/tarifa.ts), para que no quede media vacía.
+const masSplits = fill(t("price.moreSplits"), {
+  two: euros(locale, precio("vivienda", 2).price),
+  three: euros(locale, precio("vivienda", 3).price),
+  extra: euros(locale, precio("vivienda", "adicional").price),
+});
+const vigente = lanzamientoVigente();
+const hasta = diaYMes(locale, lanzamiento.hasta);
 const quien = fill(t("home.kicker"), {
   team: lista(locale, operador.equipo),
   locality: operador.localidad,
@@ -50,17 +59,46 @@ const quien = fill(t("home.kicker"), {
           )}
         </div>
         <Botones locale={locale} translationKey={translationKey} />
-        {/* Banda de precio: el «desde» a la vista sin hacer scroll. */}
+        {/*
+          Banda de precio, a la vista sin hacer scroll. Mientras dura el
+          lanzamiento, el 59 € manda (en rosa y grande) y el «desde» normal va
+          al lado; después, el «desde» y los precios de 2 y 3 splits.
+        */}
         <div class="lg:mt-auto">
-          <div class="relative">
-            <div class="relative grid overflow-hidden rounded-3xl bg-tinta text-fondo sm:grid-cols-[auto_1fr]">
-              <div class="bg-acento px-6 py-5 text-tinta">
-                <PrecioDesde locale={locale} segment="vivienda" />
-              </div>
-              <div class="flex items-center px-6 py-5 empty:hidden">
-                <Lanzamiento locale={locale} plano />
-              </div>
-            </div>
+          <div class="grid overflow-hidden rounded-3xl bg-tinta text-fondo sm:grid-cols-[auto_1fr]">
+            {vigente ? (
+              <>
+                <div class="bg-acento px-6 py-5 text-tinta">
+                  <p class="font-display text-lg font-semibold">
+                    {t("launch.title")}
+                  </p>
+                  <p class="font-display text-6xl leading-none font-bold">
+                    {euros(locale, lanzamiento.price)}
+                  </p>
+                  <p class="mt-1 text-sm font-semibold">
+                    {fill(t("launch.detail"), { date: hasta })}
+                  </p>
+                </div>
+                <div class="flex items-center px-6 py-5">
+                  <p>
+                    {fill(t("launch.then"), {
+                      one: euros(locale, desde("vivienda").price),
+                      two: euros(locale, precio("vivienda", 2).price),
+                      three: euros(locale, precio("vivienda", 3).price),
+                    })}
+                  </p>
+                </div>
+              </>
+            ) : (
+              <>
+                <div class="bg-acento px-6 py-5 text-tinta">
+                  <PrecioDesde locale={locale} segment="vivienda" />
+                </div>
+                <div class="flex items-center px-6 py-5">
+                  <p>{masSplits}</p>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </div>
