@@ -1,0 +1,80 @@
+---
+import { Image } from "astro:assets";
+import type { Locale } from "../../i18n/locales";
+import filtros from "../../assets/pasos/filtros.jpg";
+import turbina from "../../assets/pasos/turbina.jpg";
+
+// Dentro de un split, sobre fotos de un trabajo nuestro: los números se
+// pintan desde código encima de la foto (en SVG: la CSP no deja style="") (nada de rótulos dentro de la imagen)
+// y los explica la leyenda del bloque <Esquema>. Las posiciones son % de la
+// foto; si se cambia la foto, hay que recolocarlos.
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const fotos = [
+  {
+    src: filtros,
+    pie: { es: "Tapa levantada", en: "Front cover lifted" },
+    marcas: [{ n: 1, x: 59, y: 38 }],
+  },
+  {
+    src: turbina,
+    pie: {
+      es: "Sin filtros, con la brocha en la salida",
+      en: "Filters out, brush in the air outlet",
+    },
+    marcas: [
+      { n: 2, x: 70, y: 11 },
+      { n: 3, x: 82, y: 58 },
+    ],
+  },
+];
+---
+
+<div class="grid gap-3 sm:grid-cols-2">
+  {fotos.map((foto) => (
+    <div>
+      <div class="relative">
+        <Image
+          src={foto.src}
+          alt=""
+          widths={[360, 720]}
+          sizes="(min-width: 40rem) 20rem, calc(100vw - 3rem)"
+          class="aspect-[4/3] w-full rounded-xl object-cover"
+        />
+        <svg
+          viewBox="0 0 400 300"
+          class="absolute inset-0 h-full w-full"
+          role="presentation"
+        >
+          {foto.marcas.map(({ n, x, y }) => (
+            <g>
+              <circle
+                cx={x * 4}
+                cy={y * 3}
+                r="17"
+                fill="#f397a5"
+                stroke="#ffffff"
+                stroke-width="3"
+              />
+              <text
+                x={x * 4}
+                y={y * 3 + 6.5}
+                text-anchor="middle"
+                font-size="19"
+                font-weight="700"
+                fill="#ffffff"
+              >
+                {n}
+              </text>
+            </g>
+          ))}
+        </svg>
+      </div>
+      <p class="mt-1 text-xs text-tinta/70">{foto.pie[locale]}</p>
+    </div>
+  ))}
+</div>
