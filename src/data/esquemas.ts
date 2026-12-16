@@ -1,5 +1,5 @@
 import NoCalientaDiagnostico from "../components/esquemas/NoCalientaDiagnostico.astro";
-import SplitCorte from "../components/esquemas/SplitCorte.astro";
+import SplitPorDentro from "../components/esquemas/SplitPorDentro.astro";
 import type { Locale } from "../i18n/locales.ts";
 
 // Esquemas del bloque <Esquema id> (src/components/bloques/Esquema.astro).
@@ -27,26 +27,26 @@ export const esquemas = {
       en: "Diagnostic diagram. If it is on another mode or set below the room temperature, set it to heat at 20-21 °C. If it has been on for less than 5 minutes, that is normal: it heats up first, then starts blowing. If it stops blowing for a while and there is steam from the outdoor unit, it is defrosting, which is normal. If the filters are dusty, wash them and try again. If the air is weak or lukewarm with clean filters, the coil and fan are dirty and need a deep clean. If none of these apply, or lights are flashing, it is a fault or the gas: call a technician.",
     } satisfies Textos,
   },
-  "split-corte": {
-    componente: SplitCorte,
+  "split-por-dentro": {
+    componente: SplitPorDentro,
     titulo: {
-      es: "Por dónde pasa el aire dentro de un split, en modo calor",
-      en: "How air flows through a split unit in heating mode",
+      es: "Qué hay dentro de un split, capa a capa",
+      en: "What is inside a split unit, layer by layer",
     } satisfies Textos,
     descripcion: {
-      es: "Corte lateral de un split de pared. El aire de la habitación entra por arriba, atraviesa el filtro y la batería, donde se calienta, y la turbina lo empuja hacia abajo por la salida de las lamas.",
-      en: "Side cross-section of a wall-mounted split unit. Room air goes in at the top, passes through the filter and the coil, where it is heated, and the barrel fan pushes it down and out past the louvres.",
+      es: "Cuatro vistas de frente de un split de pared. Cerrado, el aire de la habitación entra por arriba y sale por la lama de abajo. Al levantar la tapa se ven los dos filtros de malla. Sin los filtros se ve la batería, un panel de láminas metálicas. Con la lama abierta se ve la turbina, un rodillo largo con palas.",
+      en: "Four front views of a wall-mounted split unit. Closed, room air goes in at the top and comes out past the louvre at the bottom. Lifting the front cover shows the two mesh filters. With the filters out you see the coil, a panel of thin metal fins. With the louvre open you see the barrel fan, a long roller with blades.",
     } satisfies Textos,
     leyenda: {
       es: [
-        "Filtro: retiene el polvo grueso. Lo puedes lavar tú.",
-        "Batería: las láminas donde se calienta el aire. El polvo fino que pasa el filtro se pega entre ellas y frena el aire.",
-        "Turbina: el rodillo que empuja el aire. Con una capa de suciedad en las palas mueve menos aire.",
+        "Filtros: la malla que ves al levantar la tapa. Retienen el polvo grueso y los puedes lavar tú.",
+        "Batería: el panel de láminas que hay detrás de los filtros. Ahí se calienta el aire. El polvo fino que pasa el filtro se pega entre las láminas y frena el aire.",
+        "Turbina: el rodillo que se ve al abrir la lama. Es lo que empuja el aire. Con una capa de suciedad en las palas mueve menos aire.",
       ],
       en: [
-        "Filter: catches the coarse dust. You can wash it yourself.",
-        "Coil: the fins where the air is heated. Fine dust that gets past the filter sticks between them and slows the air down.",
-        "Barrel fan: the roller that pushes the air. With a layer of dirt on its blades it moves less air.",
+        "Filters: the mesh you see when you lift the front cover. They catch the coarse dust and you can wash them yourself.",
+        "Coil: the panel of fins behind the filters, where the air is heated. Fine dust that gets past the filter sticks between the fins and slows the air down.",
+        "Barrel fan: the roller you see when you open the louvre. It pushes the air out. With a layer of dirt on its blades it moves less air.",
       ],
     } satisfies Record<Locale, string[]>,
   },
