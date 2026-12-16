@@ -134,3 +134,36 @@ test("el JSON no puede cerrar el <script>", () => {
     name: "</script><script>alert(1)",
   });
 });
+
+test("artículo: Article firmado por el autor, con fechas e imagen", () => {
+  const url = `${SITE}/aire-acondicionado-no-calienta/`;
+  const nodes = graph({
+    url,
+    title: "Aire acondicionado que no calienta",
+    withService: false,
+    article: {
+      published: "2026-12-17",
+      modified: "2026-12-18",
+      image: "/og.png",
+      authorUrl: "/sobre-nosotros/",
+    },
+  });
+  const article = find(nodes, "Article")!;
+  const person = find(nodes, "Person")!;
+  assert.equal(article.headline, "Aire acondicionado que no calienta");
+  assert.equal(article.datePublished, "2026-12-17");
+  assert.equal(article.dateModified, "2026-12-18");
+  assert.equal(article.image, `${SITE}/og.png`);
+  assert.deepEqual(article.mainEntityOfPage, { "@id": `${url}#webpage` });
+  assert.deepEqual(article.author, { "@id": person["@id"] });
+  assert.deepEqual(article.publisher, { "@id": ids.organization });
+  assert.equal(person.name, "David");
+  assert.equal(person.url, `${SITE}/sobre-nosotros/`);
+  assert.deepEqual(person.worksFor, { "@id": ids.localBusiness });
+});
+
+test("sin artículo, ni Article ni Person", () => {
+  const nodes = graph();
+  assert.equal(find(nodes, "Article"), undefined);
+  assert.equal(find(nodes, "Person"), undefined);
+});

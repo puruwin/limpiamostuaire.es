@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import { business } from "../data/business";
 import { ogLocale, type Locale } from "../i18n/locales";
 import { useTranslations } from "../i18n/ui";
+import { autor } from "../data/autor";
 import { operador } from "../data/operador";
 import {
   getAlternateLinks,
@@ -41,6 +42,7 @@ const {
 const t = useTranslations(lang);
 
 const absolute = (path: string) => new URL(path, SITE).href;
+const isoDate = (date: Date) => date.toISOString().slice(0, 10);
 const url = absolute(Astro.url.pathname);
 const alternates =
   canonical && translationKey ? await getAlternateLinks(translationKey) : [];
@@ -51,16 +53,17 @@ const otherLocales = alternates
 
 // Imagen de la página (campo `image` del .md, en public/og/) o, si no tiene,
 // la de por defecto (brand/exportar.sh).
-const own = translationKey
+const entry = translationKey
   ? (
       await getCollection(
         "pages",
-        (entry) =>
-          entry.data.translationKey === translationKey &&
-          entry.data.locale === lang,
+        (page) =>
+          page.data.translationKey === translationKey &&
+          page.data.locale === lang,
       )
-    )[0]?.data.image
+    )[0]?.data
   : undefined;
+const own = entry?.image;
 const image = own
   ? {
       path: own.src,
@@ -92,6 +95,12 @@ const jsonLd = canonical
         isAbout:
           translationKey !== undefined && aboutKeys.includes(translationKey),
         operatorUrl: await urlOf(lang, operador.pagina),
+        article: entry?.articulo && {
+          published: isoDate(entry.articulo.publicado),
+          modified: isoDate(entry.updated),
+          image: image.path,
+          authorUrl: `${(await urlOf(lang, autor.pagina)) ?? "/"}#${autor.ancla}`,
+        },
       }),
     )
   : undefined;
@@ -104,7 +113,7 @@ const jsonLd = canonical
   <link rel="alternate" hreflang={link.hreflang} href={absolute(link.url)} />
 ))}
 
-<meta property="og:type" content="website" />
+<meta property="og:type" content={entry?.articulo ? "article" : "website"} />
 <meta property="og:site_name" content={business.brand} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
