@@ -90,7 +90,6 @@ describe("idioma de los emails", () => {
         "form.no",
         "form.message",
         "form.photos",
-        "footer.hours",
       ] as const) {
         assert.ok(email.text.includes(t[key]), `falta ${key}: «${t[key]}»`);
       }

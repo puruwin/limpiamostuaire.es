@@ -131,16 +131,6 @@ export function buildGraph({
         addressCountry: business.country,
       },
       areaServed,
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: business.hours.days.map(
-            (day) => `https://schema.org/${day}`,
-          ),
-          opens: business.hours.opens,
-          closes: business.hours.closes,
-        },
-      ],
       paymentAccepted: t("schema.paymentAccepted"),
       sameAs: [business.googleBusinessUrl],
     },

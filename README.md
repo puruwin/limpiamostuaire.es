@@ -49,7 +49,7 @@ src/
   layouts/BaseLayout.astro Esqueleto HTML común: fuente, favicon, robots, salto al contenido, cabecera, <main>, pie y WhatsApp flotante
   components/bloques/      Bloques de las páginas .mdx: secciones, precios «desde», zonas, trabajos, preguntas y contacto
   components/              Cabecera, pie, selector de idioma, WhatsApp flotante, iconos, NotFound.astro (la 404) y Seo.astro (title, canonical, hreflang, Open Graph y JSON-LD)
-  data/business.ts         Datos del negocio (NAP, horario, zonas): única fuente, igual que la ficha de Google
+  data/business.ts         Datos del negocio (NAP, zonas): única fuente, igual que la ficha de Google
   data/quote-form.ts       Formulario de presupuesto: campos, límites, endpoint y páginas de resultado (contrato con server/)
   data/tarifa.ts           Tarifa de casa y negocio, suplementos y precio de lanzamiento: única fuente para el schema y las páginas
   data/trabajos.ts         Fotos de antes y después de trabajos reales (M0.4)
@@ -145,7 +145,7 @@ Un `.mdx` usa los bloques de `src/components/bloques/` sin importarlos: la ruta 
 | `<Pasos>` + `<Paso titulo foto="turbina">`                                                | Pasos numerados con la foto de cada uno (`src/data/pasos.ts`); sin foto, un `{{PENDIENTE`    |
 | `<Pregunta titulo>`                                                                       | Pregunta frecuente plegable (sin JS ni `FAQPage`)                                            |
 | `<EnlacePagina clave="precios">texto</EnlacePagina>`                                      | Enlace a otra página del idioma; no sale nada mientras no exista                             |
-| `<Contacto titulo>`                                                                       | Bloque final sobre tinta con WhatsApp, teléfono y horario                                    |
+| `<Contacto titulo>`                                                                       | Bloque final sobre tinta con WhatsApp y teléfono                                             |
 
 El precio de lanzamiento (`lanzamiento` en `src/data/tarifa.ts`) sale solo si el día del build, en hora de Madrid, es su fecha de fin o anterior. Pasada esa fecha, hace falta un despliegue para que desaparezca. Con el lanzamiento, el primer split sale a su precio y cada uno de los demás al del split adicional (`presupuesto()` en `tarifa.ts`). Las `description` de la home, precios, negocios y Benidorm llevan precios escritos a mano: si cambia la tarifa, cámbialas también.
 
@@ -165,7 +165,7 @@ El build falla en cualquier entorno si dos páginas del mismo idioma comparten r
 
 - `WebSite` y `WebPage` con `inLanguage`. En _Sobre nosotros_ (`aboutKeys`), `AboutPage`, con `about` hacia la marca y Ti&Di.
 - `Organization` «Limpiamos tu aire», con `logo` (`public/logo.png`).
-- `LocalBusiness` «Ti&Di», con `parentOrganization` hacia la marca, teléfono, correo, solo la localidad (la dirección está oculta), zonas, horario, `sameAs` a la ficha de Google y `url` a la página del operador (`/benidorm/`, la que enlaza la ficha) o, si no existe en el idioma, a la home.
+- `LocalBusiness` «Ti&Di», con `parentOrganization` hacia la marca, teléfono, correo, solo la localidad (la dirección está oculta), zonas, `sameAs` a la ficha de Google y `url` a la página del operador (`/benidorm/`, la que enlaza la ficha) o, si no existe en el idioma, a la home.
 - En la home, precios y Benidorm (`serviceKeys`), un `Service` con la tarifa de `src/data/tarifa.ts`.
 - Fuera de la home, `BreadcrumbList` con las páginas que existen en el camino del slug.
 

@@ -27,12 +27,6 @@ export const business = {
   country: "ES",
   /** Enlace para compartir de la ficha (sameAs del LocalBusiness). */
   googleBusinessUrl: "https://share.google/W0LGnOaaaB6GDUrih",
-  /** Lunes a viernes; sábado y domingo, cerrado. */
-  hours: {
-    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    opens: "08:00",
-    closes: "20:00",
-  },
   areaServed: [
     "Benidorm",
     "Finestrat",

@@ -213,7 +213,7 @@ export function ackEmail(
       rows,
       [
         fill(t("email.ack.contact"), { phone: business.phone.display }),
-        `${business.brand} · ${t("footer.hours")}`,
+        business.brand,
       ],
     ),
   };

@@ -50,7 +50,6 @@ const es = {
   "lang.en": "English",
 
   "footer.contact": "Contacto",
-  "footer.hours": "De lunes a viernes, de 8:00 a 20:00",
   "footer.areas": "Zonas",
   "footer.areasIntro": "Limpiamos aires acondicionados en",
   "footer.pages": "Servicios",
@@ -212,7 +211,6 @@ const es = {
   "operator.servedBy": "En {locality} te atiende",
   "operator.team": "Somos",
   "operator.phone": "Teléfono y WhatsApp",
-  "operator.hours": "Horario",
   "operator.areas": "Municipios",
 
   "reviews.title": "Lo que dicen nuestros clientes",
@@ -283,7 +281,6 @@ const en = {
   "lang.en": "English",
 
   "footer.contact": "Contact",
-  "footer.hours": "Monday to Friday, 8:00 to 20:00",
   "footer.areas": "Areas",
   "footer.areasIntro": "We clean air conditioners in",
   "footer.pages": "Services",
@@ -443,7 +440,6 @@ const en = {
   "operator.servedBy": "In {locality}, your local team is",
   "operator.team": "We are",
   "operator.phone": "Phone and WhatsApp",
-  "operator.hours": "Hours",
   "operator.areas": "Towns",
 
   "reviews.title": "What our customers say",
