@@ -1,0 +1,89 @@
+---
+import type { Locale } from "../../i18n/locales";
+import Diagnostico from "./Diagnostico.astro";
+import type { Diagnostico as Textos } from "./diagnostico";
+
+// Diagnóstico de «no enfría» (aire-acondicionado-no-enfria.mdx).
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const textos: Record<Locale, Textos> = {
+  es: {
+    si: "Sí",
+    no: "No",
+    pasos: [
+      {
+        q: ["¿Está en otro modo, o", "a más grados que", "la habitación?"],
+        a: ["Ponlo en frío (❄)", "a 24-26 °C"],
+        tipo: "tu",
+      },
+      {
+        q: ["¿Lo acabas de", "encender con la casa", "muy caliente?"],
+        a: ["Normal: dale", "20-30 minutos"],
+        tipo: "normal",
+      },
+      {
+        q: ["¿Los filtros tienen", "polvo?"],
+        a: ["Lávalos y", "vuelve a probar"],
+        tipo: "tu",
+      },
+      {
+        q: ["¿La máquina de fuera", "tiene algo delante", "o está muy sucia?"],
+        a: ["Despéjala; si", "está sucia,", "limpieza"],
+        tipo: "limpieza",
+      },
+      {
+        q: ["Con los filtros limpios,", "¿sale poco aire?"],
+        a: ["Batería y turbina", "sucias: limpieza", "a fondo"],
+        tipo: "limpieza",
+      },
+    ],
+    fin: [
+      "Sopla fuerte pero no frío, hay hielo en",
+      "los tubos o el ventilador de fuera no gira:",
+      "gas o avería. Llama a un técnico.",
+    ],
+  },
+  en: {
+    si: "Yes",
+    no: "No",
+    pasos: [
+      {
+        q: ["Is it on another mode,", "or set above the", "room temperature?"],
+        a: ["Set it to cool (❄)", "at 24-26 °C"],
+        tipo: "tu",
+      },
+      {
+        q: ["Did you just switch", "it on with the house", "very hot?"],
+        a: ["Normal: give it", "20-30 minutes"],
+        tipo: "normal",
+      },
+      {
+        q: ["Are the filters", "dusty?"],
+        a: ["Wash them and", "try again"],
+        tipo: "tu",
+      },
+      {
+        q: ["Is the outdoor unit", "blocked or very", "dirty?"],
+        a: ["Clear it; if", "it's dirty, it", "needs a clean"],
+        tipo: "limpieza",
+      },
+      {
+        q: ["With clean filters,", "is little air", "coming out?"],
+        a: ["Dirty coil and", "fan: needs a", "deep clean"],
+        tipo: "limpieza",
+      },
+    ],
+    fin: [
+      "Strong airflow but not cold, ice on the",
+      "pipes, or the outdoor fan won't turn:",
+      "gas or a fault. Call a technician.",
+    ],
+  },
+};
+---
+
+<Diagnostico locale={locale} textos={textos} />
