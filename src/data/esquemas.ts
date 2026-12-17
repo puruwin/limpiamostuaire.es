@@ -1,4 +1,5 @@
 import NoCalientaDiagnostico from "../components/esquemas/NoCalientaDiagnostico.astro";
+import GoteaDiagnostico from "../components/esquemas/GoteaDiagnostico.astro";
 import SplitFotos from "../components/esquemas/SplitFotos.astro";
 import type { Locale } from "../i18n/locales.ts";
 
@@ -18,6 +19,17 @@ export interface Esquema {
 }
 
 export const esquemas = {
+  "gotea-diagnostico": {
+    componente: GoteaDiagnostico,
+    titulo: {
+      es: "De dónde viene el agua: qué mirar, por orden",
+      en: "Where the water comes from: what to check, in order",
+    } satisfies Textos,
+    descripcion: {
+      es: "Esquema de diagnóstico. Si solo gotea la unidad de fuera, es normal: es el agua que saca el equipo. Si caen gotas por la salida del aire en días de mucha humedad, sube 1 o 2 grados y pon más fuerte el ventilador. Si ves hielo o escarcha en las láminas de dentro, apágalo, deja que se derrita y lava los filtros. Si gotea desde el día que lo instalaron, es la instalación: llama al instalador. Si con el equipo enfriando no sale agua por el tubo, el desagüe está atascado y necesita una limpieza. Si sale agua por el tubo y aun así gotea, la bandeja está sucia, rota o torcida y hay que abrirlo.",
+      en: "Diagnostic diagram. If only the outdoor unit drips, that is normal: it is the water the unit takes out. If drops fall from the air outlet on very humid days, raise the temperature 1 or 2 degrees and turn the fan speed up. If you can see ice or frost on the fins inside, switch it off, let it thaw and wash the filters. If it has dripped since the day it was installed, it is the installation: call the installer. If no water comes out of the drain pipe while it is cooling, the drain is blocked and needs cleaning. If water comes out of the pipe but it still drips, the drip tray is dirty, cracked or tilted and the unit needs opening up.",
+    } satisfies Textos,
+  },
   "no-calienta-diagnostico": {
     componente: NoCalientaDiagnostico,
     titulo: {

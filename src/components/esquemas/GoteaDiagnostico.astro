@@ -1,0 +1,89 @@
+---
+import type { Locale } from "../../i18n/locales";
+import Diagnostico from "./Diagnostico.astro";
+import type { Diagnostico as Textos } from "./diagnostico";
+
+// Diagnóstico de «gotea» (aire-acondicionado-gotea.mdx).
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const textos: Record<Locale, Textos> = {
+  es: {
+    si: "Sí",
+    no: "No",
+    pasos: [
+      {
+        q: ["¿Gotea solo la", "unidad de fuera?"],
+        a: ["Normal: es el", "agua que saca", "el equipo"],
+        tipo: "normal",
+      },
+      {
+        q: ["¿Caen gotas por la", "salida del aire, con", "mucha humedad?"],
+        a: ["Sube 1-2 °C y", "pon más fuerte", "el ventilador"],
+        tipo: "tu",
+      },
+      {
+        q: ["¿Ves hielo o escarcha", "en las láminas de", "dentro?"],
+        a: ["Apágalo, que se", "derrita, y lava", "los filtros"],
+        tipo: "tu",
+      },
+      {
+        q: ["¿Gotea desde el día", "que lo instalaron?"],
+        a: ["Instalación:", "llama al", "instalador"],
+        tipo: "tecnico",
+      },
+      {
+        q: ["Con el equipo", "enfriando, ¿no sale", "agua por el tubo?"],
+        a: ["Desagüe", "atascado:", "limpieza"],
+        tipo: "limpieza",
+      },
+    ],
+    fin: [
+      "Sale agua por el tubo y aun así gotea:",
+      "bandeja sucia, rota o torcida.",
+      "Hay que abrirlo.",
+    ],
+  },
+  en: {
+    si: "Yes",
+    no: "No",
+    pasos: [
+      {
+        q: ["Is only the outdoor", "unit dripping?"],
+        a: ["Normal: it's the", "water the unit", "takes out"],
+        tipo: "normal",
+      },
+      {
+        q: ["Do drops fall from", "the air outlet on", "very humid days?"],
+        a: ["Raise it 1-2 °C", "and turn the fan", "speed up"],
+        tipo: "tu",
+      },
+      {
+        q: ["Can you see ice or", "frost on the fins", "inside?"],
+        a: ["Switch it off, let", "it thaw and wash", "the filters"],
+        tipo: "tu",
+      },
+      {
+        q: ["Has it dripped since", "the day it was", "installed?"],
+        a: ["Installation:", "call the", "installer"],
+        tipo: "tecnico",
+      },
+      {
+        q: ["While cooling, is no", "water coming out of", "the drain pipe?"],
+        a: ["Blocked", "drain: needs", "cleaning"],
+        tipo: "limpieza",
+      },
+    ],
+    fin: [
+      "Water comes out of the pipe but it",
+      "still drips: dirty, cracked or tilted",
+      "drip tray. It needs opening up.",
+    ],
+  },
+};
+---
+
+<Diagnostico locale={locale} textos={textos} />
