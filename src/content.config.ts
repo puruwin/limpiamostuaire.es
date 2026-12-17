@@ -47,6 +47,16 @@ const pages = defineCollection({
     draft: z.boolean().default(false),
     updated: z.coerce.date(),
     /**
+     * Artículo del blog o guía (docs/seo/blog.md): firma de David y fecha
+     * bajo la entradilla, y un Article en el JSON-LD con datePublished
+     * (`publicado`) y dateModified (`updated`).
+     */
+    articulo: z
+      .object({
+        publicado: z.coerce.date(),
+      })
+      .optional(),
+    /**
      * Imagen al compartir (og:image) en lugar de /og.png: 1200×630 en
      * public/og/<idioma>/, generada por scripts/generar-og.py, con lo importante en el cuadrado central de 630 px, que es
      * lo que enseñan las miniaturas de WhatsApp. check:seo comprueba que

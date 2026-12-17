@@ -215,6 +215,9 @@ const es = {
   "works.after": "Después",
 
   "legal.updated": "Última actualización: {date}.",
+  "article.byline": "Por {author}, de Ti&Di",
+  "article.updated": "Actualizado el {date}",
+  "figure.diagram": "Esquema",
   "legal.holder": "Titular",
   "legal.tradeNames": "Nombres comerciales",
   "legal.nif": "NIF",
@@ -435,6 +438,9 @@ const en = {
   "works.after": "After",
 
   "legal.updated": "Last updated: {date}.",
+  "article.byline": "By {author}, from Ti&Di",
+  "article.updated": "Updated {date}",
+  "figure.diagram": "Diagram",
   "legal.holder": "Owner",
   "legal.tradeNames": "Trading names",
   "legal.nif": "Tax ID (NIF)",

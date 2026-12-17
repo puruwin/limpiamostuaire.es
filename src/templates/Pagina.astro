@@ -2,7 +2,11 @@
 import type { CollectionEntry } from "astro:content";
 import Botones from "../components/bloques/Botones.astro";
 import PrecioDesde from "../components/bloques/PrecioDesde.astro";
+import { autor } from "../data/autor";
+import { urlOf } from "../lib/collection";
+import { fechaLarga, fill } from "../lib/format";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { useTranslations } from "../i18n/ui";
 
 // Página interior hecha de bloques (.mdx): H1 y entradilla, y debajo las
 // secciones de src/components/bloques/, a todo el ancho. Con `tono: oscuro`
@@ -13,9 +17,24 @@ interface Props {
 }
 
 const { page } = Astro.props;
-const { locale, title, description, h1, lead, translationKey, tono, precio } =
-  page.data;
+const {
+  locale,
+  title,
+  description,
+  h1,
+  lead,
+  translationKey,
+  tono,
+  precio,
+  articulo,
+  updated,
+} = page.data;
 const oscuro = tono === "oscuro";
+const t = useTranslations(locale);
+// Firma de los artículos y guías (frontmatter `articulo`, src/data/autor.ts).
+const autorUrl = articulo
+  ? `${(await urlOf(locale, autor.pagina)) ?? "/"}#${autor.ancla}`
+  : undefined;
 ---
 
 <BaseLayout
@@ -39,6 +58,22 @@ const oscuro = tono === "oscuro";
           {h1}
         </h1>
         {lead && <p class="mt-4 max-w-3xl text-lg sm:text-xl">{lead}</p>}
+        {articulo && (
+          <p class="mt-4 text-sm">
+            <a
+              href={autorUrl}
+              class="font-semibold underline underline-offset-2"
+            >
+              {fill(t("article.byline"), { author: autor.nombre })}
+            </a>
+            {" · "}
+            <time datetime={updated.toISOString().slice(0, 10)}>
+              {fill(t("article.updated"), {
+                date: fechaLarga(locale, updated),
+              })}
+            </time>
+          </p>
+        )}
         {precio && (
           <Botones
             locale={locale}

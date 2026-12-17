@@ -1,3 +1,4 @@
+import { autor } from "../data/autor.ts";
 import { business } from "../data/business.ts";
 import { tarifa } from "../data/tarifa.ts";
 import { localePrefix, type Locale } from "../i18n/locales.ts";
@@ -28,6 +29,19 @@ export interface GraphInput {
   isAbout?: boolean;
   /** Ruta de la página del operador en el idioma ("/benidorm/"), si existe: url del LocalBusiness. Sin ella, la home. */
   operatorUrl?: string | undefined;
+  /** Artículo o guía: añade un Article firmado por el autor (src/data/autor.ts). */
+  article?:
+    | {
+        /** "AAAA-MM-DD". */
+        published: string;
+        /** "AAAA-MM-DD". */
+        modified: string;
+        /** Ruta de la imagen (og:image) de la página. */
+        image: string;
+        /** Ruta de la página del autor en el idioma ("/sobre-nosotros/"). */
+        authorUrl: string;
+      }
+    | undefined;
 }
 
 type Node = Record<string, unknown>;
@@ -38,6 +52,7 @@ const absolute = (path: string) => new URL(path, SITE).href;
 export const ids = {
   organization: `${SITE}/#organization`,
   localBusiness: `${SITE}/#tidi`,
+  author: `${SITE}/#david`,
   website: (locale: Locale) => `${SITE}${localePrefix(locale)}/#website`,
   service: (locale: Locale) => `${SITE}${localePrefix(locale)}/#servicio`,
 };
@@ -50,6 +65,7 @@ export function buildGraph({
   withService,
   isAbout = false,
   operatorUrl,
+  article,
 }: GraphInput): { "@context": string; "@graph": Node[] } {
   const t = useTranslations(locale);
   const home = absolute(`${localePrefix(locale)}/`);
@@ -155,6 +171,31 @@ export function buildGraph({
         })),
       },
     });
+  }
+
+  if (article) {
+    graph.push(
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: title,
+        inLanguage: locale,
+        mainEntityOfPage: { "@id": `${url}#webpage` },
+        image: absolute(article.image),
+        datePublished: article.published,
+        dateModified: article.modified,
+        author: { "@id": ids.author },
+        publisher: { "@id": ids.organization },
+      },
+      {
+        "@type": "Person",
+        "@id": ids.author,
+        name: autor.nombre,
+        jobTitle: autor.puesto[locale],
+        url: absolute(article.authorUrl),
+        worksFor: { "@id": ids.localBusiness },
+      },
+    );
   }
 
   if (withCrumbs) {
