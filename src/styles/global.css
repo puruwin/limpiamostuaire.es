@@ -94,6 +94,12 @@ html {
     margin-top: 0.5rem;
   }
 
+  .prosa > h3 {
+    margin-top: 2rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
   .prosa :where(strong) {
     font-weight: 700;
   }
@@ -157,4 +163,32 @@ html {
 section.bg-fondo + section.bg-fondo,
 section.bg-suave + section.bg-suave {
   border-top: 1px solid rgb(18 49 63 / 0.12);
+}
+
+/* Artículos (templates/Pagina.astro), fuera de las capas para ganar a las
+   utilidades de Seccion.astro: las secciones no van en bandas a todo el
+   ancho, sino seguidas en la columna de lectura; solo el
+   <Contacto> (tinta) conserva su fondo, como tarjeta. */
+.articulo-cuerpo > section:not(.seccion-tinta) {
+  background: transparent !important;
+}
+
+.articulo-cuerpo > section > div {
+  max-width: none;
+  padding: 2.5rem 0 0 !important;
+}
+
+.articulo-cuerpo > section.seccion-tinta {
+  margin-top: 3rem;
+  border-radius: 1.5rem;
+}
+
+.articulo-cuerpo > section.seccion-tinta > div {
+  padding: 2rem 1.5rem !important;
+}
+
+/* En la columna de los artículos el texto ocupa la columna entera (40rem,
+   unos 85 caracteres): la mitad derecha la ocupa la barra lateral. */
+.articulo-cuerpo .prosa > :where(p, ul, ol) {
+  max-width: none;
 }

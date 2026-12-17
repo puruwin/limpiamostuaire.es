@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import Botones from "../components/bloques/Botones.astro";
+import Zona from "../components/bloques/Zona.astro";
 import PrecioDesde from "../components/bloques/PrecioDesde.astro";
 import { autor } from "../data/autor";
 import { urlOf } from "../lib/collection";
@@ -9,7 +10,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { useTranslations } from "../i18n/ui";
 
 // Página interior hecha de bloques (.mdx): H1 y entradilla, y debajo las
-// secciones de src/components/bloques/, a todo el ancho. Con `tono: oscuro`
+// secciones de src/components/bloques/, a todo el ancho. Los artículos
+// (frontmatter `articulo`) van en una columna de lectura con una barra
+// lateral fija en escritorio: índice y aviso de zona. Con `tono: oscuro`
 // la cabecera va en el gris de Ti&Di (negocios, DESIGN.md#tono-por-cliente);
 // con `precio`, lleva el «desde» del segmento y los botones.
 interface Props {
@@ -35,6 +38,14 @@ const t = useTranslations(locale);
 const autorUrl = articulo
   ? `${(await urlOf(locale, autor.pagina)) ?? "/"}#${autor.ancla}`
   : undefined;
+// Índice de los artículos: las <Seccion id titulo> del propio .mdx, en orden.
+const indice = articulo
+  ? [
+      ...(page.body ?? "").matchAll(
+        /<Seccion\s+id="([^"]+)"\s+titulo="([^"]+)"/g,
+      ),
+    ].map(([, id, titulo]) => ({ id: id!, titulo: titulo! }))
+  : [];
 ---
 
 <BaseLayout
@@ -95,5 +106,38 @@ const autorUrl = articulo
       )}
     </div>
   </section>
-  <slot />
+  {articulo ? (
+    <div class="mx-auto max-w-6xl px-4 pb-12 lg:grid lg:grid-cols-[minmax(0,40rem)_20rem] lg:justify-between lg:gap-x-16">
+      <div class="articulo-cuerpo min-w-0">
+        <slot />
+      </div>
+      {/* En escritorio, la mitad derecha: índice y aviso de zona, fijos. */}
+      <aside class="hidden lg:block">
+        <div class="sticky top-6 space-y-6 pt-10">
+          {indice.length > 0 && (
+            <nav aria-labelledby="indice-titulo" class="text-sm">
+              <p id="indice-titulo" class="font-semibold">
+                {t("article.toc")}
+              </p>
+              <ol class="mt-3 space-y-2 border-l-2 border-tinta/15 pl-4">
+                {indice.map(({ id, titulo }) => (
+                  <li>
+                    <a
+                      href={`#${id}`}
+                      class="hover:text-acento-texto hover:underline"
+                    >
+                      {titulo}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+          <Zona lateral />
+        </div>
+      </aside>
+    </div>
+  ) : (
+    <slot />
+  )}
 </BaseLayout>
