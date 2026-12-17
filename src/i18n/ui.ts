@@ -163,6 +163,11 @@ const es = {
   "price.perSplit": "por split",
   "price.vatIncluded": "IVA incluido",
   "price.plusVat": "+ IVA, con factura",
+  "zona.titulo": "¿Estás en la Marina Baixa?",
+  "zona.texto":
+    "Lo limpiamos nosotros, a domicilio, en {municipios}. Mándanos una foto del split por WhatsApp y te decimos el precio.",
+  "zona.whatsapp": "Mándanos una foto por WhatsApp",
+  "zona.mas": "Cómo trabajamos en Benidorm y alrededores",
   "price.home": "En casa",
   "price.business": "En negocios",
   "launch.title": "Precio de lanzamiento",
@@ -386,6 +391,11 @@ const en = {
   "price.perSplit": "per split unit",
   "price.vatIncluded": "VAT included",
   "price.plusVat": "+ VAT, with invoice",
+  "zona.titulo": "Are you on the Costa Blanca, around Benidorm?",
+  "zona.texto":
+    "We clean it ourselves, at your home, in {municipios}. Send us a photo of the unit on WhatsApp and we will tell you the price.",
+  "zona.whatsapp": "Send us a photo on WhatsApp",
+  "zona.mas": "How we work in Benidorm and nearby",
   "price.home": "At home",
   "price.business": "For businesses",
   "launch.title": "Launch price",
