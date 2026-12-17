@@ -6,7 +6,7 @@ import { asLocale } from "../../lib/current-locale";
 import Botones from "./Botones.astro";
 import Seccion from "./Seccion.astro";
 
-// Llamada a la acción final, sobre tinta: texto, WhatsApp, teléfono, horario
+// Llamada a la acción final, sobre tinta: texto, WhatsApp, teléfono
 // y el enlace al formulario de presupuesto (salvo en su propia página).
 interface Props {
   titulo: string;
@@ -40,7 +40,7 @@ const formHref =
       </a>
     </p>
   )}
-  {/* Al lado, el teléfono grande y el horario: lo que se busca al final. */}
+  {/* Al lado, el teléfono grande: lo que se busca al final. */}
   <div slot="lado" class="rounded-3xl bg-fondo/5 p-6 sm:p-8">
     <p class="text-sm font-semibold text-rosa-claro">{t("operator.phone")}</p>
     <p class="mt-1 font-display text-3xl font-semibold sm:text-4xl">
@@ -48,9 +48,5 @@ const formHref =
         {business.phone.display}
       </a>
     </p>
-    <p class="mt-6 text-sm font-semibold text-rosa-claro">
-      {t("operator.hours")}
-    </p>
-    <p class="mt-1">{t("footer.hours")}</p>
   </div>
 </Seccion>

@@ -46,9 +46,7 @@ test("marca y operador enlazados, con los datos de business", () => {
   assert.equal(tidi.address.addressLocality, business.locality);
   assert.equal(tidi.address.streetAddress, undefined);
   assert.deepEqual(tidi.sameAs, [business.googleBusinessUrl]);
-  const [hours] = tidi.openingHoursSpecification;
-  assert.equal(hours.dayOfWeek.length, 5);
-  assert.equal(hours.opens, business.hours.opens);
+  assert.equal(tidi.openingHoursSpecification, undefined);
 });
 
 test("LocalBusiness con la url de la página del operador, o la home", () => {

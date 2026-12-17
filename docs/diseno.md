@@ -71,7 +71,7 @@ Segunda tanda (David: «arregla todos», 15-12-2026):
   foto en lugar de 440).
 - Segunda columna en las secciones de solo texto (`slot="lado"`): foto en
   «Qué incluye» y en las páginas con `<Foto>`, municipios en «Dónde
-  trabajamos», teléfono y horario en el bloque de contacto. Misma rejilla
+  trabajamos», y teléfono en el bloque de contacto. Misma rejilla
   4fr/3fr que el hero.
 - Negocios y bloques oscuros: botón principal blanco y «desde» translúcido, sin
   rosa de superficie.
