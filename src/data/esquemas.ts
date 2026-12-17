@@ -1,5 +1,6 @@
 import NoCalientaDiagnostico from "../components/esquemas/NoCalientaDiagnostico.astro";
 import GoteaDiagnostico from "../components/esquemas/GoteaDiagnostico.astro";
+import NoEnfriaDiagnostico from "../components/esquemas/NoEnfriaDiagnostico.astro";
 import SplitFotos from "../components/esquemas/SplitFotos.astro";
 import type { Locale } from "../i18n/locales.ts";
 
@@ -19,6 +20,17 @@ export interface Esquema {
 }
 
 export const esquemas = {
+  "no-enfria-diagnostico": {
+    componente: NoEnfriaDiagnostico,
+    titulo: {
+      es: "Qué mirar, por orden, cuando el split no enfría",
+      en: "What to check, in order, when the split unit won't cool",
+    } satisfies Textos,
+    descripcion: {
+      es: "Esquema de diagnóstico. Si está en otro modo o a más grados que la habitación, ponlo en frío a 24-26 °C. Si lo acabas de encender con la casa muy caliente, es normal: dale 20 o 30 minutos. Si los filtros tienen polvo, lávalos y vuelve a probar. Si la máquina de fuera tiene algo delante o está muy sucia, despéjala o límpiala. Si con los filtros limpios sale poco aire, la batería y la turbina están sucias y necesita una limpieza a fondo. Si sopla fuerte pero no frío, hay hielo en los tubos o el ventilador de fuera no gira, es el gas o una avería: llama a un técnico.",
+      en: "Diagnostic diagram. If it is on another mode or set above the room temperature, set it to cool at 24-26 °C. If you have just switched it on with the house very hot, that is normal: give it 20 or 30 minutes. If the filters are dusty, wash them and try again. If the outdoor unit is blocked or very dirty, clear it or have it cleaned. If little air comes out with clean filters, the coil and fan are dirty and need a deep clean. If the airflow is strong but not cold, there is ice on the pipes or the outdoor fan won't turn, it is the gas or a fault: call a technician.",
+    } satisfies Textos,
+  },
   "gotea-diagnostico": {
     componente: GoteaDiagnostico,
     titulo: {
