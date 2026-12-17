@@ -163,6 +163,13 @@ const es = {
   "price.perSplit": "por split",
   "price.vatIncluded": "IVA incluido",
   "price.plusVat": "+ IVA, con factura",
+  "zona.titulo": "¿Estás en la Marina Baixa?",
+  "zona.texto":
+    "Lo limpiamos nosotros, a domicilio, en {municipios}. Mándanos una foto del split por WhatsApp y te decimos el precio.",
+  "zona.whatsapp": "Mándanos una foto por WhatsApp",
+  "zona.mas": "Cómo trabajamos en Benidorm y alrededores",
+  "zona.corto":
+    "Lo limpiamos nosotros en Benidorm y alrededores. Mándanos una foto del split y te decimos el precio.",
   "price.home": "En casa",
   "price.business": "En negocios",
   "launch.title": "Precio de lanzamiento",
@@ -217,6 +224,7 @@ const es = {
   "legal.updated": "Última actualización: {date}.",
   "article.byline": "Por {author}, de Ti&Di",
   "article.updated": "Actualizado el {date}",
+  "article.toc": "En este artículo",
   "figure.diagram": "Esquema",
   "legal.holder": "Titular",
   "legal.tradeNames": "Nombres comerciales",
@@ -386,6 +394,13 @@ const en = {
   "price.perSplit": "per split unit",
   "price.vatIncluded": "VAT included",
   "price.plusVat": "+ VAT, with invoice",
+  "zona.titulo": "Are you on the Costa Blanca, around Benidorm?",
+  "zona.texto":
+    "We clean it ourselves, at your home, in {municipios}. Send us a photo of the unit on WhatsApp and we will tell you the price.",
+  "zona.whatsapp": "Send us a photo on WhatsApp",
+  "zona.mas": "How we work in Benidorm and nearby",
+  "zona.corto":
+    "We clean it ourselves in Benidorm and nearby. Send us a photo of the unit and we will tell you the price.",
   "price.home": "At home",
   "price.business": "For businesses",
   "launch.title": "Launch price",
@@ -440,6 +455,7 @@ const en = {
   "legal.updated": "Last updated: {date}.",
   "article.byline": "By {author}, from Ti&Di",
   "article.updated": "Updated {date}",
+  "article.toc": "In this article",
   "figure.diagram": "Diagram",
   "legal.holder": "Owner",
   "legal.tradeNames": "Trading names",

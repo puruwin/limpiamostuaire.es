@@ -19,6 +19,7 @@ import Tarjeta from "./Tarjeta.astro";
 import Titular from "./Titular.astro";
 import Trabajos from "./Trabajos.astro";
 import Videos from "./Videos.astro";
+import Zona from "./Zona.astro";
 
 // Bloques que las páginas .mdx usan sin importarlos: la ruta dinámica se los
 // pasa a <Content components={bloques} />.
@@ -44,4 +45,5 @@ export const bloques = {
   Titular,
   Trabajos,
   Videos,
+  Zona,
 };

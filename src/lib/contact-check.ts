@@ -7,10 +7,11 @@ import { localeOf, tags, urlPath, type HtmlFile } from "./seo-check.ts";
 // - "cabecera": teléfono y WhatsApp de la cabecera (src/components/Header.astro).
 // - "flotante": el botón de WhatsApp de móvil (WhatsAppFloat.astro).
 // - "cta": WhatsApp y teléfono de las llamadas a la acción (bloques/Botones.astro).
+// - "zona": WhatsApp del aviso de zona a mitad de los artículos (bloques/Zona.astro).
 // Con data-contacto van los data-umami-event del clic (contactAttrs en
 // src/lib/umami.ts).
 
-export const CONTACT_SPOTS = ["cabecera", "flotante", "cta"] as const;
+export const CONTACT_SPOTS = ["cabecera", "flotante", "cta", "zona"] as const;
 export type ContactSpot = (typeof CONTACT_SPOTS)[number];
 
 /** Lo que el check sabe de cada página de la colección, por su URL. */

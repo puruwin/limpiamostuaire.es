@@ -1,0 +1,65 @@
+---
+import Icon from "../Icon.astro";
+import { business, whatsappHref } from "../../data/business";
+import { useTranslations } from "../../i18n/ui";
+import { translationKeyAt, urlOf } from "../../lib/collection";
+import { asLocale } from "../../lib/current-locale";
+import { fill, lista } from "../../lib/format";
+import { contactAttrs } from "../../lib/umami";
+
+// Aviso de zona a mitad de los artículos del blog, después de «cuándo hace
+// falta limpiarlo»: los artículos se leen desde toda España, y este bloque es
+// el que le dice al lector de la zona que lo hacemos nosotros. En escritorio
+// va fijo en la barra lateral (`lateral`, templates/Pagina.astro) y el del
+// texto se oculta. Los municipios
+// salen de business.areaServed; el clic se mide en Umami con ubicación «zona».
+interface Props {
+  /** En la barra lateral de los artículos (escritorio): corto y sin lista. */
+  lateral?: boolean;
+}
+
+const { lateral = false } = Astro.props;
+const locale = asLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const translationKey = await translationKeyAt(Astro.url.pathname);
+const benidorm = await urlOf(locale, "benidorm");
+---
+
+<aside
+  class:list={[
+    "not-prose rounded-3xl bg-rosa-claro",
+    lateral ? "p-5" : "my-8 max-w-2xl p-6 sm:p-8 lg:hidden",
+  ]}
+>
+  <p class="font-display text-xl font-semibold">{t("zona.titulo")}</p>
+  <p class:list={["mt-2", lateral && "text-sm"]}>
+    {lateral
+      ? t("zona.corto")
+      : fill(t("zona.texto"), {
+          municipios: lista(locale, business.areaServed),
+        })}
+  </p>
+  <div
+    class:list={[
+      "mt-4 flex flex-col gap-3",
+      !lateral && "sm:flex-row sm:items-center",
+    ]}
+  >
+    <a
+      href={whatsappHref(locale, translationKey)}
+      {...contactAttrs("whatsapp", "zona", locale, Astro.url.pathname)}
+      class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-tinta px-6 font-semibold text-fondo hover:bg-acento-texto"
+    >
+      <Icon name="whatsapp" />
+      {t("zona.whatsapp")}
+    </a>
+    {benidorm && (
+      <a
+        href={benidorm}
+        class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+      >
+        {t("zona.mas")}
+      </a>
+    )}
+  </div>
+</aside>
