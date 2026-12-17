@@ -1,0 +1,170 @@
+---
+import type { Locale } from "../../i18n/locales";
+import type { Diagnostico } from "./diagnostico";
+
+// Diagrama de diagnóstico genérico, dibujado aquí y no con IA
+// (docs/seo/blog.md): rótulos de texto real, en el idioma de la página, y la
+// paleta de DESIGN.md. Cada pregunta: «sí» a la derecha, «no» hacia abajo; al
+// final, la caja oscura de «llama a un técnico». Los textos van en el
+// componente de cada artículo (p. ej. NoCalientaDiagnostico.astro).
+interface Props {
+  locale: Locale;
+  textos: Record<Locale, Diagnostico>;
+}
+
+const { locale, textos } = Astro.props;
+const colores: Record<
+  Diagnostico["pasos"][number]["tipo"],
+  { fondo: string; texto: string }
+> = {
+  normal: { fondo: "#f4eff1", texto: "#413d42" },
+  tu: { fondo: "#f7c2cb", texto: "#413d42" },
+  limpieza: { fondo: "#f397a5", texto: "#413d42" },
+  tecnico: { fondo: "#413d42", texto: "#ffffff" },
+};
+
+const t = textos[locale];
+const LINEA = 16;
+const PAD = 10;
+const HUECO = 30;
+const Q = { x: 6, w: 200 };
+const A = { x: 236, w: 118 };
+
+let y = 6;
+const filas = t.pasos.map((paso) => {
+  const alto = Math.max(paso.q.length, paso.a.length) * LINEA + PAD * 2;
+  const fila = { ...paso, y, alto };
+  y += alto + HUECO;
+  return fila;
+});
+const finAlto = t.fin.length * LINEA + PAD * 2;
+const finY = y;
+const alto = finY + finAlto + 6;
+
+/** Primera línea de base para centrar `n` líneas en una caja. */
+const base = (top: number, h: number, n: number) =>
+  top + h / 2 - ((n - 1) * LINEA) / 2 + 4.5;
+---
+
+<svg
+  viewBox={`0 0 360 ${alto}`}
+  class="h-auto w-full"
+  font-size="13"
+  fill="#413d42"
+  role="presentation"
+>
+  <defs>
+    <marker
+      id="flecha-diag"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M0 0L10 5L0 10z" fill="#413d42" />
+    </marker>
+  </defs>
+  {filas.map((fila, i) => {
+    const c = colores[fila.tipo];
+    const medio = fila.y + fila.alto / 2;
+    const siguiente = i < filas.length - 1 ? filas[i + 1]!.y : finY;
+    return (
+      <g>
+        <rect
+          x={Q.x}
+          y={fila.y}
+          width={Q.w}
+          height={fila.alto}
+          rx="10"
+          fill="#ffffff"
+          stroke="#413d42"
+          stroke-width="1.5"
+        />
+        {fila.q.map((linea, j) => (
+          <text
+            x={Q.x + Q.w / 2}
+            y={base(fila.y, fila.alto, fila.q.length) + j * LINEA}
+            text-anchor="middle"
+          >
+            {linea}
+          </text>
+        ))}
+        <line
+          x1={Q.x + Q.w}
+          y1={medio}
+          x2={A.x - 2}
+          y2={medio}
+          stroke="#413d42"
+          stroke-width="1.5"
+          marker-end="url(#flecha-diag)"
+        />
+        <text
+          x={(Q.x + Q.w + A.x) / 2}
+          y={medio - 6}
+          text-anchor="middle"
+          font-size="11"
+          font-weight="700"
+        >
+          {t.si}
+        </text>
+        <rect
+          x={A.x}
+          y={fila.y}
+          width={A.w}
+          height={fila.alto}
+          rx="10"
+          fill={c.fondo}
+        />
+        {fila.a.map((linea, j) => (
+          <text
+            x={A.x + A.w / 2}
+            y={base(fila.y, fila.alto, fila.a.length) + j * LINEA}
+            text-anchor="middle"
+            fill={c.texto}
+            font-weight="600"
+          >
+            {linea}
+          </text>
+        ))}
+        <line
+          x1={Q.x + Q.w / 2}
+          y1={fila.y + fila.alto}
+          x2={Q.x + Q.w / 2}
+          y2={siguiente - 2}
+          stroke="#413d42"
+          stroke-width="1.5"
+          marker-end="url(#flecha-diag)"
+        />
+        <text
+          x={Q.x + Q.w / 2 + 8}
+          y={fila.y + fila.alto + HUECO / 2 + 4}
+          font-size="11"
+          font-weight="700"
+        >
+          {t.no}
+        </text>
+      </g>
+    );
+  })}
+  <rect
+    x={Q.x}
+    y={finY}
+    width={360 - Q.x * 2}
+    height={finAlto}
+    rx="10"
+    fill={colores.tecnico.fondo}
+  />
+  {t.fin.map((linea, j) => (
+    <text
+      x={180}
+      y={base(finY, finAlto, t.fin.length) + j * LINEA}
+      text-anchor="middle"
+      fill={colores.tecnico.texto}
+      font-weight="600"
+    >
+      {linea}
+    </text>
+  ))}
+</svg>
