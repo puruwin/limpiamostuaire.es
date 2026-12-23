@@ -3,9 +3,13 @@ import portada from "../assets/fotos/portada.jpg";
 import revision from "../assets/fotos/revision.jpg";
 import cepillado from "../assets/fotos/cepillado.jpg";
 import escalera from "../assets/fotos/escalera.jpg";
+import filtrosComparados from "../assets/fotos/filtros-comparados.jpg";
+import salidaMoho from "../assets/fotos/salida-aire-moho.jpg";
+import cuboAgua from "../assets/fotos/cubo-agua-sucia.jpg";
 import filtrosSucios from "../assets/pasos/filtros.jpg";
 import filtrosPolvo from "../assets/trabajos/polop-filtros-antes.jpg";
 import lamasSucias from "../assets/trabajos/polop-lamas-antes.jpg";
+import filtrosTapados from "../assets/trabajos/negocio-filtros-antes.jpg";
 
 // Fotos sueltas para las páginas: bloque <Foto id> (src/components/bloques/
 // Foto.astro) y la portada de la home (src/templates/Home.astro). Las mismas
@@ -60,6 +64,39 @@ export const fotos = {
     alt: {
       es: "Salida de aire de un split con puntos negros en las lamas y suciedad en la turbina",
       en: "Split unit air outlet with black spots on the louvres and dirt on the fan",
+    },
+  },
+  "filtros-comparados": {
+    src: filtrosComparados,
+    entera: true,
+    alt: {
+      es: "Los dos filtros de un split: el de la izquierda, sin lavar, tapado de polvo y manchas negras; el de la derecha, ya lavado",
+      en: "The two filters of a split unit: on the left, unwashed, clogged with dust and black spots; on the right, already washed",
+    },
+  },
+  "filtros-tapados": {
+    src: filtrosTapados,
+    alt: {
+      es: "Split abierto con los dos filtros tapados por una capa de polvo con manchas negras",
+      en: "Open split unit with both filters clogged by a layer of dust with black spots",
+    },
+  },
+  "salida-moho": {
+    src: salidaMoho,
+    alt: {
+      es: "Salida de aire de un split llena de puntos negros, con las palas de la turbina tapadas de suciedad",
+      en: "Split unit air outlet full of black spots, with the barrel fan blades clogged with dirt",
+    },
+  },
+  "cubo-agua-sucia": {
+    src: cuboAgua,
+    alt: {
+      es: "Cubo con el agua negra que sale al aclarar un split por dentro",
+      en: "Bucket with the black water that comes out when rinsing the inside of a split unit",
+    },
+    pie: {
+      es: "El agua del aclarado, recogida en el cubo.",
+      en: "The rinse water, collected in the bucket.",
     },
   },
 } satisfies Record<string, Foto>;

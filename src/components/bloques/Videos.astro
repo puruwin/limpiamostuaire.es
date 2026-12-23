@@ -1,31 +1,41 @@
 ---
-import { getImage } from "astro:assets";
-import { videos } from "../../data/videos";
+import { getImage, Image } from "astro:assets";
+import { fotos, type FotoId } from "../../data/fotos";
+import type { Foto } from "../../data/trabajos";
+import { videos, type Video, type VideoId } from "../../data/videos";
 import { asLocale } from "../../lib/current-locale";
 
 // Vídeos cortos de trabajos reales (src/data/videos.ts): sin sonido, en
 // bucle y con controles para pararlos. preload="none" y póster para no
-// cargar nada hasta que el navegador empieza a reproducirlos.
+// cargar nada hasta que el navegador empieza a reproducirlos. `ids` elige
+// cuáles; `foto` añade una foto al lado, con el formato apaisado y su pie.
 interface Props {
-  titulo: string;
+  titulo?: string;
+  ids?: readonly VideoId[];
+  foto?: FotoId;
 }
 
-const { titulo } = Astro.props;
+const { titulo, ids = ["turbina", "aclarado"], foto: fotoId } = Astro.props;
 const locale = asLocale(Astro.currentLocale);
+const lista: Video[] = ids.map((id) => videos[id]);
+const foto: Foto | undefined = fotoId && fotos[fotoId];
 const posters = await Promise.all(
-  videos.map((video) => getImage({ src: video.poster, format: "webp" })),
+  lista.map((video) => getImage({ src: video.poster, format: "webp" })),
 );
 ---
 
-{videos.length > 0 && (
+{lista.length > 0 && (
   <div class="mt-10 space-y-3">
-    <h3 class="text-xl font-bold">{titulo}</h3>
+    {titulo && <h3 class="text-xl font-bold">{titulo}</h3>}
     <slot />
     <div class="grid max-w-2xl gap-6 pt-3 sm:grid-cols-2">
-      {videos.map((video, i) => (
+      {lista.map((video, i) => (
         <figure>
           <video
-            class="aspect-[9/16] w-full rounded-2xl bg-tinta object-cover"
+            class:list={[
+              "w-full rounded-2xl bg-tinta object-cover",
+              video.apaisado ? "aspect-video" : "aspect-[9/16]",
+            ]}
             width={video.poster.width}
             height={video.poster.height}
             poster={posters[i]?.src}
@@ -45,6 +55,22 @@ const posters = await Promise.all(
           </figcaption>
         </figure>
       ))}
+      {foto && (
+        <figure>
+          <Image
+            src={foto.src}
+            alt={foto.alt[locale]}
+            widths={[360, 720]}
+            sizes="(min-width: 40rem) 20rem, calc(100vw - 2rem)"
+            class="aspect-video w-full rounded-2xl object-cover"
+          />
+          {foto.pie && (
+            <figcaption class="mt-3 text-sm font-medium">
+              {foto.pie[locale]}
+            </figcaption>
+          )}
+        </figure>
+      )}
     </div>
   </div>
 )}
