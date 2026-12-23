@@ -70,7 +70,7 @@ test("presupuesto: exterior por unidad y fuera de zona por visita", () => {
 test("presupuesto: lanzamiento, el primero a su precio y los demás al adicional", () => {
   assert.equal(
     presupuesto({ segment: "vivienda", splits: 1, conLanzamiento: true }).total,
-    59,
+    69,
   );
   const p = presupuesto({
     segment: "vivienda",
@@ -78,7 +78,7 @@ test("presupuesto: lanzamiento, el primero a su precio y los demás al adicional
     conLanzamiento: true,
   });
   assert.deepEqual(p.lineas, [
-    { concepto: "lanzamiento", cantidad: 1, importe: 59 },
+    { concepto: "lanzamiento", cantidad: 1, importe: 69 },
     { concepto: "adicionales", cantidad: 2, importe: 110 },
   ]);
   // Con lanzamiento nunca sale más caro que con la tarifa normal.

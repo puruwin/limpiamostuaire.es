@@ -81,10 +81,10 @@ Google no admite tablas: cada fila de la tarifa es un **servicio personalizado**
 
 No se pone como servicio: se publica en *Añadir actualización* → *Oferta*, con fecha de inicio y de fin.
 
-- Título: `Lanzamiento: 1 split a 59 €`
-- Detalles: `Limpieza en profundidad de un split en vivienda a 59 € IVA incluido. Desmontaje, lavado a presión y fotos del antes y el después.`
+- Título: `Lanzamiento: 1 split a 69 €`
+- Detalles: `Limpieza en profundidad de un split en vivienda a 69 € IVA incluido. Desmontaje, lavado a presión y fotos del antes y el después.`
 - Botón: *Llamar* o *Más información* (web con UTM).
-- Fecha de fin: 31/01/27 (alargada el 15/12/26; antes 23/12/26). Publicada el 25/11/26.
+- Fecha de fin: 31/01/27 (alargada el 15/12/26; antes 23/12/26). Publicada el 25/11/26 a 59 €; sube a 69 € el 23/12/26.
 
 ## Tarifa (24-11-2026)
 
@@ -99,7 +99,7 @@ Esta tarifa sustituye a la de la issue M2.2. La web la toma de `src/data/tarifa.
 | Fuera de los 9 municipios | +18 € | +15 € |
 | Unidad exterior accesible sin altura | +20 € | +20 € |
 
-**Precio de lanzamiento:** 1 split en casa a 59 € (IVA incluido), sin pedir reseña a cambio. Válido hasta el 31/01/27 (alargado el 15/12/26). Con más splits en la misma visita, el primero sale a 59 € y cada uno de los demás a 55 € (decidido el 26/11/26). En la ficha está publicado como *Oferta* con esa fecha de fin, no en la descripción del servicio.
+**Precio de lanzamiento:** 1 split en casa a 69 € (IVA incluido; 59 € hasta el 23/12/26), sin pedir reseña a cambio. Válido hasta el 31/01/27 (alargado el 15/12/26). Con más splits en la misma visita, el primero sale a 69 € y cada uno de los demás a 55 € (decidido el 26/11/26). En la ficha está publicado como *Oferta* con esa fecha de fin, no en la descripción del servicio.
 
 Sin IVA, la tarifa de casa es 69 / 125 / 175 / +45 € (+15 € de desplazamiento). En la ficha y en la web, a los particulares se les muestra siempre el precio con IVA (obligatorio por la normativa de consumidores).
 
