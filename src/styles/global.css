@@ -104,6 +104,30 @@ html {
     font-weight: 700;
   }
 
+  /* Tablas de datos en las guías (consumo, etc.): bordes finos y cifras
+     alineadas; en móvil se desplaza la tabla, no la página. */
+  .prosa > :where(table) {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .prosa :where(th, td) {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--color-tinta) 15%, transparent);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prosa :where(thead th) {
+    background: var(--color-suave);
+    font-weight: 700;
+  }
+
   .prosa :where(p a, li a) {
     color: var(--color-acento-texto);
     text-decoration: underline;
