@@ -2,6 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { locales } from "./i18n/locales.ts";
+import { temasGuia } from "./lib/guias.ts";
 
 // Una página = un Markdown (.md, o .mdx si usa bloques) por idioma en
 // src/content/pages/<locale>/.
@@ -54,6 +55,11 @@ const pages = defineCollection({
     articulo: z
       .object({
         publicado: z.coerce.date(),
+        /**
+         * Grupo en la página «Guías» (bloque <Guias tema>), que las recoge
+         * solas: «problema» si parte de un síntoma; el resto, «cuidado».
+         */
+        tema: z.enum(temasGuia).default("cuidado"),
       })
       .optional(),
     /**

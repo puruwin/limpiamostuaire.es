@@ -4,6 +4,8 @@ import EnlacePagina from "./EnlacePagina.astro";
 import Foto from "./Foto.astro";
 import Esquema from "./Esquema.astro";
 import Formulario from "./Formulario.astro";
+import Guia from "./Guia.astro";
+import Guias from "./Guias.astro";
 import Lanzamiento from "./Lanzamiento.astro";
 import Municipios from "./Municipios.astro";
 import Paso from "./Paso.astro";
@@ -30,6 +32,8 @@ export const bloques = {
   Esquema,
   Foto,
   Formulario,
+  Guia,
+  Guias,
   Lanzamiento,
   Municipios,
   Paso,

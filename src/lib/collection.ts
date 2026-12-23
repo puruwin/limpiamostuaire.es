@@ -8,6 +8,7 @@ import {
   pageUrlByKey,
   translationKeyByPath,
 } from "./pages.ts";
+import { guiasPorTema, type TemaGuia } from "./guias.ts";
 
 // Acceso a la colección `pages` para los componentes (menú, pie, selector).
 // La lógica está en pages.ts, sin astro:content, para poder probarla.
@@ -20,6 +21,7 @@ export const navKeys = [
   "conductos",
   "apartamentos-turisticos",
   "benidorm",
+  "guias",
   "sobre-nosotros",
   "aviso-legal",
   "privacidad",
@@ -58,6 +60,11 @@ export async function existingLinks(
     const url = pageUrlByKey(all, locale, key);
     return url ? [{ key, url }] : [];
   });
+}
+
+/** Guías de la página «Guías» con ese tema, en su orden. */
+export async function getGuias(locale: Locale, tema: TemaGuia) {
+  return guiasPorTema(await entries(), locale, tema);
 }
 
 export async function getLanguageLinks(
