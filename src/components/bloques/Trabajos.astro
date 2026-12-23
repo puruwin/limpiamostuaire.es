@@ -1,12 +1,19 @@
 ---
 import { Image } from "astro:assets";
-import { trabajos } from "../../data/trabajos";
+import { trabajos, type GrupoTrabajo } from "../../data/trabajos";
 import { useTranslations } from "../../i18n/ui";
 import { asLocale } from "../../lib/current-locale";
 
 // Antes y después de trabajos reales (src/data/trabajos.ts). Sin trabajos no
 // pinta nada (decisión de David, 08/12/2026: mejor indexar ya que enseñar
 // huecos); las secciones dedicadas se ocultan con <Seccion requiere>.
+// `grupo` elige cuáles: los de casas en general, los de negocios en /negocios/.
+interface Props {
+  grupo?: GrupoTrabajo;
+}
+
+const { grupo = "casa" } = Astro.props;
+const visibles = trabajos.filter((trabajo) => trabajo.grupo === grupo);
 const locale = asLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 // En escritorio grande ocupa todo el ancho de la sección, no solo la
@@ -14,9 +21,9 @@ const t = useTranslations(locale);
 const sizes = "(min-width: 80rem) 35rem, (min-width: 56rem) 27rem, 45vw";
 ---
 
-{trabajos.length > 0 && (
+{visibles.length > 0 && (
   <div class="grid gap-10 xl:w-[70rem]">
-    {trabajos.map((trabajo) => (
+    {visibles.map((trabajo) => (
       <figure>
         <div class="grid grid-cols-2 gap-3">
           {[
@@ -38,7 +45,9 @@ const sizes = "(min-width: 80rem) 35rem, (min-width: 56rem) 27rem, 45vw";
           ))}
         </div>
         <figcaption class="mt-3 text-sm font-medium">
-          {`${trabajo.equipo[locale]} · ${trabajo.municipio}`}
+          {[trabajo.equipo[locale], trabajo.municipio]
+            .filter(Boolean)
+            .join(" · ")}
         </figcaption>
       </figure>
     ))}
