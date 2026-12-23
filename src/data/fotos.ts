@@ -6,6 +6,7 @@ import escalera from "../assets/fotos/escalera.jpg";
 import filtrosComparados from "../assets/fotos/filtros-comparados.jpg";
 import salidaMoho from "../assets/fotos/salida-aire-moho.jpg";
 import cuboAgua from "../assets/fotos/cubo-agua-sucia.jpg";
+import filtroMoho from "../assets/fotos/filtro-detalle-moho.jpg";
 import filtrosSucios from "../assets/pasos/filtros.jpg";
 import filtrosPolvo from "../assets/trabajos/polop-filtros-antes.jpg";
 import lamasSucias from "../assets/trabajos/polop-lamas-antes.jpg";
@@ -97,6 +98,13 @@ export const fotos = {
     pie: {
       es: "El agua del aclarado, recogida en el cubo.",
       en: "The rinse water, collected in the bucket.",
+    },
+  },
+  "filtro-moho": {
+    src: filtroMoho,
+    alt: {
+      es: "Filtro de un split, todavía en su sitio, tapado por una capa gruesa de polvo con manchas negras de moho",
+      en: "Split unit filter, still in place, clogged by a thick layer of dust with black mould spots",
     },
   },
 } satisfies Record<string, Foto>;
