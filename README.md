@@ -11,25 +11,25 @@ Sitio estático en español e inglés hecho con [Astro](https://astro.build), Ty
 
 ## Comandos
 
-| Comando                 | Qué hace                                                                        |
-| ----------------------- | ------------------------------------------------------------------------------- |
-| `npm ci`                | Instala las dependencias exactas de `package-lock.json`                         |
-| `npm run dev`           | Servidor de desarrollo en `http://localhost:4321/`                              |
-| `npm run dev:api`       | Endpoint del formulario (`server/`) en `http://127.0.0.1:4311/`                 |
-| `npm run build`         | Genera el sitio estático en `dist/`                                             |
-| `npm run preview`       | Sirve `dist/` en local para revisarlo                                           |
-| `npm run check`         | Tipos de Astro y TypeScript (`astro check`), claves de `ui.ts`                  |
-| `npm test`              | Tests con `node --test` (`src/` y `server/`)                                    |
-| `npm run check:robots`  | Meta robots de `dist/` y `robots.txt` según `SITE_ENV`                          |
-| `npm run check:csp`     | CSP de cada página de `dist/`: hashes, sin `unsafe-inline`                      |
-| `npm run check:caddy`   | `deploy/Caddyfile` con Caddy real: cabeceras, caché, 301 y 404                  |
-| `npm run check:seo`     | SEO de `dist/`: H1, title, canonical, hreflang, JSON-LD y sitemap               |
-| `npm run check:i18n`    | Idioma de `dist/`: selector a la página equivalente, sin textos del otro idioma |
-| `npm run check:claims`  | Sin desinfección ni claims biocidas (ROESB) ni fotos hechas con IA              |
-| `npm run check:contact` | Teléfono y WhatsApp de cada página: número, saludo y sitios                     |
-| `npm run lint`          | ESLint (TypeScript, Astro y accesibilidad)                                      |
-| `npm run format`        | Formatea con Prettier (incluye el orden de clases de Tailwind)                  |
-| `npm run format:check`  | Comprueba el formato sin tocar ficheros                                         |
+| Comando                  | Qué hace                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------- |
+| `npm ci`                 | Instala las dependencias exactas de `package-lock.json`                         |
+| `npm run dev`            | Servidor de desarrollo en `http://localhost:4321/`                              |
+| `npm run dev:api`        | Endpoint del formulario (`server/`) en `http://127.0.0.1:4311/`                 |
+| `npm run build`          | Genera el sitio estático en `dist/`                                             |
+| `npm run preview`        | Sirve `dist/` en local para revisarlo                                           |
+| `npm run check`          | Tipos de Astro y TypeScript (`astro check`), claves de `ui.ts`                  |
+| `npm test`               | Tests con `node --test` (`src/` y `server/`)                                    |
+| `npm run check:robots`   | Meta robots de `dist/` y `robots.txt` según `SITE_ENV`                          |
+| `npm run check:csp`      | CSP de cada página de `dist/`: hashes, sin `unsafe-inline`                      |
+| `npm run check:caddy`    | `deploy/Caddyfile` con Caddy real: cabeceras, caché, 301 y 404                  |
+| `npm run check:seo`      | SEO de `dist/`: H1, title, canonical, hreflang, JSON-LD y sitemap               |
+| `npm run check:i18n`     | Idioma de `dist/`: selector a la página equivalente, sin textos del otro idioma |
+| `npm run check:imagenes` | Ninguna foto ni vídeo hecho con IA, salvo los de marca                          |
+| `npm run check:contact`  | Teléfono y WhatsApp de cada página: número, saludo y sitios                     |
+| `npm run lint`           | ESLint (TypeScript, Astro y accesibilidad)                                      |
+| `npm run format`         | Formatea con Prettier (incluye el orden de clases de Tailwind)                  |
+| `npm run format:check`   | Comprueba el formato sin tocar ficheros                                         |
 
 Los `check:*` van después de `npm run build`. `check:caddy` necesita el binario de Caddy (`caddy` en el `PATH` o `CADDY=/ruta/caddy`).
 
@@ -63,7 +63,7 @@ src/
   lib/pendientes.ts        Búsqueda de {{PENDIENTE en un directorio
   lib/seo-check.ts         Reglas de check:seo sobre el HTML de dist/
   lib/i18n-check.ts        Reglas de check:i18n sobre el HTML de dist/
-  lib/claims-check.ts      Reglas de check:claims: claims biocidas en dist/ e imágenes con C2PA de IA
+  lib/imagenes-check.ts    Reglas de check:imagenes: fotos y vídeos con C2PA de IA
   lib/contact-check.ts     Reglas de check:contact: teléfono y WhatsApp de cada página
   lib/umami.ts             Medición con Umami (M3.3): script, dominio y atributos de los eventos
   lib/sitemap.ts           URLs y XML de sitemap.xml (lastmod desde updated)
@@ -238,14 +238,9 @@ Los clics los registra el script por los atributos `data-umami-event*` que pone 
 
 En local, `npm run dev:api` y `npm run dev` a la vez. Despliegue, secretos y prueba de punta a punta: [`docs/despliegue.md`](docs/despliegue.md#endpoint-del-formulario-m32).
 
-## Publicidad e imágenes permitidas
+## Imágenes permitidas
 
-No estamos inscritos en el ROESB, así que no podemos anunciar desinfección ni ningún efecto biocida. Las fotos de trabajos tienen que ser reales. `npm run check:claims` (reglas en `src/lib/claims-check.ts`) lo comprueba en cualquier entorno:
-
-- **Texto de `dist/`**, en español e inglés, también `alt`, `meta` y JSON-LD; sin tildes ni mayúsculas que valgan. Falla con: desinfección (y desinfectar, desinfectante…), antibacteriano, antimicrobiano, antiviral, antifúngico, bactericida, fungicida, virucida, germicida, legionela, 99,9 %, esterilizar, higienizar, «elimina / mata / acaba con» bacterias, virus, gérmenes, hongos, moho o ácaros, «libre de bacterias» y sus equivalentes en inglés (disinfect, antibacterial, sanitize, kills germs, germ-free…). Describir el problema sí se puede («la suciedad favorece el moho y las bacterias»); prometer que lo eliminamos, no. Lo que hacemos es limpiar: desmontar, lavar a presión y retirar la suciedad.
-- **Imágenes y vídeos de `src/` y `public/`**: ninguno con C2PA o XMP `trainedAlgorithmicMedia` o `compositeWithTrainedAlgorithmicMedia` (generado o retocado con IA). Los logos e ilustraciones de marca van en una carpeta `marca/` (o son `favicon`, `logo.png` y `og.png` de `public/`) y no se miran. Se comprueban las fuentes porque Astro quita los metadatos al optimizar. Una imagen sin metadatos pasa: la regla para descuidos, no sustituye a usar fotos propias (M0.4).
-
-El error da el fichero, la regla, la palabra y el contexto.
+Las fotos de trabajos tienen que ser reales. `npm run check:imagenes` (reglas en `src/lib/imagenes-check.ts`) falla si una imagen o un vídeo de `src/` o `public/` lleva C2PA o XMP `trainedAlgorithmicMedia` o `compositeWithTrainedAlgorithmicMedia` (generado o retocado con IA). Los logos e ilustraciones de marca van en una carpeta `marca/` (o son `favicon`, `logo.png` y `og.png` de `public/`) y no se miran. Se comprueban las fuentes porque Astro quita los metadatos al optimizar. Una imagen sin metadatos pasa: la regla para descuidos, no sustituye a usar fotos propias (M0.4).
 
 ## Guardas de producción
 

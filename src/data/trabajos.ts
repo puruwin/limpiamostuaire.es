@@ -10,7 +10,7 @@ import negocioFiltrosDespues from "../assets/trabajos/negocio-filtros-despues.jp
 
 // Trabajos reales para el bloque «Trabajos reales» (src/components/bloques/
 // Trabajos.astro). Solo fotos propias, con permiso por escrito y sin caras ni
-// datos de la vivienda (M0.4); nunca imágenes hechas con IA (check:claims).
+// datos de la vivienda (M0.4); nunca imágenes hechas con IA (check:imagenes).
 // Las fotos van en src/assets/trabajos/ y se importan aquí:
 //
 //   import antes from "../assets/trabajos/altea-salon-antes.jpg";

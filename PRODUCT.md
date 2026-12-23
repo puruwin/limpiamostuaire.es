@@ -41,14 +41,14 @@ Que alguien de la zona encuentre el servicio (en Google, en el mapa o por recome
 - Rendimiento: objetivo Lighthouse móvil ≥ 95 (no está en el CI). Fuentes Figtree y Fredoka autoalojadas; vídeos con póster y carga diferida; el primer pantallazo es texto o imagen ligera, nunca vídeo.
 - Dos idiomas con paridad: ES en la raíz y EN en `/en/`. EN adapta, pero no dice nada que no diga ES.
 - Sin modo oscuro.
-- CI obligatorio (`check:seo`, `check:claims`, `check:contact`, `check:i18n`, `check:csp`, lint, tests). Ningún cambio de diseño vale si rompe alguno.
+- CI obligatorio (`check:seo`, `check:imagenes`, `check:contact`, `check:i18n`, `check:csp`, lint, tests). Ningún cambio de diseño vale si rompe alguno.
 
 ## Brand Commitments
 
 - Marca: **Ti&Di**, en la cabecera con la etiqueta del servicio, **Limpiamos tu aire**. Paleta de Ti&Di: blanco, gris y rosa. Tono por cliente en [`DESIGN.md`](DESIGN.md#tono-por-cliente).
 - Voz: directa, de tú, solo con datos confirmados.
-- **Sin ROESB:** no se habla de desinfección, eliminar bacterias o virus ni efectos biocidas, ni en texto ni con iconos que lo sugieran (escudos, gérmenes tachados). Lo vigila `check:claims`.
-- **Nada de imágenes generadas con IA** en trabajos, galerías ni ambiente. La ilustración de Ti&Di (ChatGPT, vectorizada) es sello de marca: avatar, logo y como mucho una sección por página; nunca en lugar de una foto real. Lo vigila `check:claims`.
+- **Desinfección, moho, alergias y salud:** se habla de ello donde toque (decisión de David, 23/12/2026). La desinfección es parte del servicio: Airnet en la batería y la turbina, y Airpur en la batería al final. Lo que se diga de salud o de eficacia sale de una fuente enlazada o de la ficha del producto, sin cifras propias.
+- **Nada de imágenes generadas con IA** en trabajos, galerías ni ambiente. La ilustración de Ti&Di (ChatGPT, vectorizada) es sello de marca: avatar, logo y como mucho una sección por página; nunca en lugar de una foto real. Lo vigila `check:imagenes`.
 
 ## Evidence on Hand
 
