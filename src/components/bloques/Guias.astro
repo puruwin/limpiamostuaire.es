@@ -1,0 +1,25 @@
+---
+import { getGuias } from "../../lib/collection";
+import { asLocale } from "../../lib/current-locale";
+import type { TemaGuia } from "../../lib/guias";
+import Guia from "./Guia.astro";
+
+// Lista de guías. Con `tema`, todas las que lo llevan en el frontmatter
+// (`articulo.tema`): una guía nueva sale sola, con su H1 y su description.
+// Sin `tema`, las <Guia> que lleve dentro, elegidas a mano (home).
+interface Props {
+  tema?: TemaGuia;
+}
+
+const { tema } = Astro.props;
+const guias = tema ? await getGuias(asLocale(Astro.currentLocale), tema) : [];
+---
+
+<ul class="grid max-w-none list-none pl-0 md:grid-cols-2 md:gap-x-12">
+  {guias.map(({ url, h1, description }) => (
+    <Guia titulo={h1} url={url}>
+      <p>{description}</p>
+    </Guia>
+  ))}
+  <slot />
+</ul>

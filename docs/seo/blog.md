@@ -31,6 +31,7 @@ Fuera del blog: compra de aparatos, marcas, bombas de calor, aerotermia, «mante
 
 ## Reglas
 
+- Cada guía sale sola en `/guias/` y `/en/guides/`, con su H1 y su `description`. En el frontmatter, `articulo.tema: problema` si parte de un síntoma; sin `tema`, va a «Limpieza y uso».
 - Extensión según la SERP: pilares 1.800–2.500 palabras, satélites 1.000–1.500, casos reales 600–1.000 + fotos.
   En «no enfría» Bosch tiene ~1.600 y Milar ~1.100, ambos sin fotos propias ni autor.
 - Cada artículo: respuesta directa, diagnóstico (tú / limpieza / avería), fotos propias, «lo que vemos en los trabajos», FAQ de «Más preguntas», CTA.

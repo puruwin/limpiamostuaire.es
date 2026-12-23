@@ -1,0 +1,26 @@
+---
+import { urlOf } from "../../lib/collection";
+import { asLocale } from "../../lib/current-locale";
+
+// Fila de <Guias>: el título enlaza a la guía y debajo va una frase. En un
+// .mdx, `clave` es su translationKey; la lista automática pasa la `url`.
+interface Props {
+  titulo: string;
+  clave?: string;
+  url?: string;
+}
+
+const { titulo, clave, url } = Astro.props;
+const href =
+  url ?? (clave && (await urlOf(asLocale(Astro.currentLocale), clave)));
+if (!href) throw new Error(`<Guia titulo="${titulo}">: no existe «${clave}».`);
+---
+
+<li class="mt-0 border-t border-tinta/15 py-4">
+  <a href={href} class="inline-block py-2 text-lg font-semibold">
+    {titulo}&nbsp;<span aria-hidden="true">→</span>
+  </a>
+  <div class="max-w-[34rem]">
+    <slot />
+  </div>
+</li>

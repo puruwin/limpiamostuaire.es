@@ -122,7 +122,7 @@ Cuerpo en Markdown.
 
 1. Crea `src/content/pages/es/<nombre>.md` y `src/content/pages/en/<nombre>.md` con el mismo `translationKey` y el `slug` traducido. El nombre del fichero no afecta a la URL.
 2. Para una plantilla nueva, crea `src/templates/<Nombre>.astro` (recibe `page` y el cuerpo por `<slot />`), añádela al `z.enum` de `template` en `src/content.config.ts` y al mapa `templates` de `src/pages/[...path].astro`.
-3. Las páginas del menú y del pie aparecen solas en cuanto existen, si usan estas `translationKey`: `precios`, `como-lo-hacemos`, `negocios`, `benidorm` y `sobre-nosotros` (menú y pie); `conductos` y `apartamentos-turisticos` (solo pie); `aviso-legal`, `privacidad` y `cookies` (barra legal). Están en `navKeys` (`src/lib/collection.ts`).
+3. Las páginas del menú y del pie aparecen solas en cuanto existen, si usan estas `translationKey`: `precios`, `como-lo-hacemos`, `negocios`, `benidorm` y `sobre-nosotros` (menú y pie); `conductos`, `apartamentos-turisticos` y `guias` (solo pie); `aviso-legal`, `privacidad` y `cookies` (barra legal). Están en `navKeys` (`src/lib/collection.ts`).
 4. Si la página necesita textos de interfaz nuevos, añade la clave a `es` y a `en` en `src/i18n/ui.ts`.
 5. `npm run check && npm run build`.
 
@@ -130,22 +130,24 @@ Cuerpo en Markdown.
 
 Un `.mdx` usa los bloques de `src/components/bloques/` sin importarlos: la ruta dinámica se los pasa (`bloques` en `index.ts`). Cogen el idioma de la URL y los datos de `src/data/`, así que ningún precio ni municipio se escribe a mano en el texto. Deja una línea en blanco entre la etiqueta y el texto para que dentro se lea como Markdown.
 
-| Bloque                                                                                    | Qué pinta                                                                                    |
-| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `<Seccion id titulo tono>`                                                                | Sección con su `h2`. `tono`: `fondo` (por defecto), `suave` o `tinta`                        |
-| `<Rejilla>` + `<Tarjeta titulo>`                                                          | Tarjetas en 2 columnas desde `md`                                                            |
-| `<PreciosDesde />`, `<PreciosDesde segmento="negocio" />`                                 | «Desde» de casa y de negocio (o solo el del segmento), más el lanzamiento si es de casa      |
-| `<TablaPrecios />`                                                                        | Tarifa entera de casa y negocio: 1–3 splits, el adicional y los suplementos                  |
-| `<Lanzamiento detalle />`                                                                 | Precio de lanzamiento; con `detalle`, también el precio de los demás splits                  |
-| `<Ejemplo segmento="vivienda" splits={3} exteriores={1} />`                               | Presupuesto con líneas y total (`fueraDeZona` opcional); en casa, también con el lanzamiento |
-| `<Suplemento tipo="exterior" />`, `<Suplemento tipo="fueraDeZona" segmento="vivienda" />` | Importe del suplemento, dentro de una frase                                                  |
-| `<Municipios />`, `<Municipios chips />`                                                  | Los municipios de `business.ts`, en la frase («A, B y C») o como lista                       |
-| `<Trabajos />`                                                                            | Antes y después de `src/data/trabajos.ts`; sin trabajos, un `{{PENDIENTE`                    |
-| `<Resenas />`                                                                             | Reseñas de `src/data/resenas.ts` y enlace a la ficha; sin reseñas, nada                      |
-| `<Pasos>` + `<Paso titulo foto="turbina">`                                                | Pasos numerados con la foto de cada uno (`src/data/pasos.ts`); sin foto, un `{{PENDIENTE`    |
-| `<Pregunta titulo>`                                                                       | Pregunta frecuente plegable (sin JS ni `FAQPage`)                                            |
-| `<EnlacePagina clave="precios">texto</EnlacePagina>`                                      | Enlace a otra página del idioma; no sale nada mientras no exista                             |
-| `<Contacto titulo>`                                                                       | Bloque final sobre tinta con WhatsApp y teléfono                                             |
+| Bloque                                                                                    | Qué pinta                                                                                      |
+| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `<Seccion id titulo tono>`                                                                | Sección con su `h2`. `tono`: `fondo` (por defecto), `suave` o `tinta`                          |
+| `<Rejilla>` + `<Tarjeta titulo>`                                                          | Tarjetas en 2 columnas desde `md`                                                              |
+| `<PreciosDesde />`, `<PreciosDesde segmento="negocio" />`                                 | «Desde» de casa y de negocio (o solo el del segmento), más el lanzamiento si es de casa        |
+| `<TablaPrecios />`                                                                        | Tarifa entera de casa y negocio: 1–3 splits, el adicional y los suplementos                    |
+| `<Lanzamiento detalle />`                                                                 | Precio de lanzamiento; con `detalle`, también el precio de los demás splits                    |
+| `<Ejemplo segmento="vivienda" splits={3} exteriores={1} />`                               | Presupuesto con líneas y total (`fueraDeZona` opcional); en casa, también con el lanzamiento   |
+| `<Suplemento tipo="exterior" />`, `<Suplemento tipo="fueraDeZona" segmento="vivienda" />` | Importe del suplemento, dentro de una frase                                                    |
+| `<Municipios />`, `<Municipios chips />`                                                  | Los municipios de `business.ts`, en la frase («A, B y C») o como lista                         |
+| `<Trabajos />`                                                                            | Antes y después de `src/data/trabajos.ts`; sin trabajos, un `{{PENDIENTE`                      |
+| `<Resenas />`                                                                             | Reseñas de `src/data/resenas.ts` y enlace a la ficha; sin reseñas, nada                        |
+| `<Pasos>` + `<Paso titulo foto="turbina">`                                                | Pasos numerados con la foto de cada uno (`src/data/pasos.ts`); sin foto, un `{{PENDIENTE`      |
+| `<Pregunta titulo>`                                                                       | Pregunta frecuente plegable (sin JS ni `FAQPage`)                                              |
+| `<EnlacePagina clave="precios">texto</EnlacePagina>`                                      | Enlace a otra página del idioma; no sale nada mientras no exista                               |
+| `<Guias tema="problema" />`                                                               | Todas las guías con ese `articulo.tema` (`problema` o `cuidado`), con su H1 y su `description` |
+| `<Guias>` + `<Guia clave titulo>`                                                         | Las guías elegidas a mano, con una frase cada una (home). Falla si la guía no existe           |
+| `<Contacto titulo>`                                                                       | Bloque final sobre tinta con WhatsApp y teléfono                                               |
 
 El precio de lanzamiento (`lanzamiento` en `src/data/tarifa.ts`) sale solo si el día del build, en hora de Madrid, es su fecha de fin o anterior. Pasada esa fecha, hace falta un despliegue para que desaparezca. Con el lanzamiento, el primer split sale a su precio y cada uno de los demás al del split adicional (`presupuesto()` en `tarifa.ts`). Las `description` de la home, precios, negocios y Benidorm llevan precios escritos a mano: si cambia la tarifa, cámbialas también.
 
