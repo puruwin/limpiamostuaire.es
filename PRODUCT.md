@@ -47,7 +47,7 @@ Que alguien de la zona encuentre el servicio (en Google, en el mapa o por recome
 
 - Marca: **Ti&Di**, en la cabecera con la etiqueta del servicio, **Limpiamos tu aire**. Paleta de Ti&Di: blanco, gris y rosa. Tono por cliente en [`DESIGN.md`](DESIGN.md#tono-por-cliente).
 - Voz: directa, de tú, solo con datos confirmados.
-- **Desinfección, moho, alergias y salud:** se habla de ello donde toque (decisión de David, 23/12/2026). La desinfección es parte del servicio: Airnet en la batería y la turbina, y Airpur en la batería al final. Lo que se diga de salud o de eficacia sale de una fuente enlazada o de la ficha del producto, sin cifras propias.
+- **Desinfección, moho, alergias y salud:** se habla de ello donde toque (decisión de David, 23/12/2026). La desinfección es parte del servicio: Airnet Pro (limpiador desengrasante, no desinfecta) en la batería y la turbina antes del lavado, y Airpur Pro (bactericida, fungicida y viricida, según su etiqueta) en la batería al final. No se dice que limpiar el aire evite contagios. Lo que se diga de salud o de eficacia sale de una fuente enlazada o de la ficha del producto, sin cifras propias.
 - **Nada de imágenes generadas con IA** en trabajos, galerías ni ambiente. La ilustración de Ti&Di (ChatGPT, vectorizada) es sello de marca: avatar, logo y como mucho una sección por página; nunca en lugar de una foto real. Lo vigila `check:imagenes`.
 
 ## Evidence on Hand
