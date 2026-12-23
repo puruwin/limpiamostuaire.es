@@ -1,6 +1,7 @@
 import type { Foto } from "./trabajos.ts";
 import portada from "../assets/fotos/portada.jpg";
 import revision from "../assets/fotos/revision.jpg";
+import cepilladoTurbina from "../assets/fotos/cepillado-turbina.jpg";
 import cepillado from "../assets/fotos/cepillado.jpg";
 import escalera from "../assets/fotos/escalera.jpg";
 import salidaAncha from "../assets/fotos/salida-aire-ancha.jpg";
@@ -31,6 +32,13 @@ export const fotos = {
     alt: {
       es: "David revisando un split abierto antes de limpiarlo",
       en: "David checking an open split unit before cleaning it",
+    },
+  },
+  "cepillado-turbina": {
+    src: cepilladoTurbina,
+    alt: {
+      es: "Split abierto y protegido con plástico: una mano con guante cepilla la turbina, cubierta de suciedad oscura, por la salida de aire",
+      en: "Open split unit protected with plastic: a gloved hand brushes the fan, covered in dark dirt, through the air outlet",
     },
   },
   cepillado: {
