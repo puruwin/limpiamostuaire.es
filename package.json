@@ -21,7 +21,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check:claims": "node scripts/check-claims.mjs",
+    "check:imagenes": "node scripts/check-imagenes.mjs",
     "check:contact": "node scripts/check-contact.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },

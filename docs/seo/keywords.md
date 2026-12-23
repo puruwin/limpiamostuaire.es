@@ -142,14 +142,14 @@ Fuentes: las SERP de la sección 2 y el estudio de precios del 24-11-2026 (`dato
 **Posicionamiento:** con la tarifa actual, Ti&Di cobra lo mismo que Clining y menos que las empresas de climatización, que además revisan el gas. Las diferencias que podemos comunicar son tres:
 
 1. **Precio cerrado por varios equipos** (150, 210 y +55 €). Nadie lo publica; Clining dice «se negocia».
-2. **Profundidad de la limpieza a la vista:** desmontaje, lavado a presión y fotos del antes y el después. Es nuestra respuesta a la «desinfección» de Clining y AC Benidorm, que no podemos prometer (M1.8).
+2. **Profundidad de la limpieza a la vista:** desmontaje, lavado a presión y fotos del antes y el después. Con la desinfección incluida, que Clining y AC Benidorm ya anuncian.
 3. **Lo hacen las mismas dos personas** (Tamar y David), en español, inglés y valenciano.
 
 ### Competidores directos (se dedican a la limpieza)
 
 | Competidor | Web | Precio visto | Ficha | Qué hace bien | Debilidad |
 |---|---|---|---|---|---|
-| **Clining** | limpiezaapartamentos.es | Desde 85 €/equipo | 4,9 (31), categoría *Servicios de limpieza* | 1.º orgánico en 01, 03, 10 y en el mapa de 03 y 10 con solo 31 reseñas. Precio en el snippet | Una sola página para todo; empresa de limpieza de apartamentos, no especialista. **Basa la publicidad en desinfección** («eliminamos moho y bacterias»), justo lo que nosotros no podemos decir (M1.8) |
+| **Clining** | limpiezaapartamentos.es | Desde 85 €/equipo | 4,9 (31), categoría *Servicios de limpieza* | 1.º orgánico en 01, 03, 10 y en el mapa de 03 y 10 con solo 31 reseñas. Precio en el snippet | Una sola página para todo; empresa de limpieza de apartamentos, no especialista. **Basa la publicidad en desinfección** («eliminamos moho y bacterias») |
 | **BuenAire** | buenaire.pro | 39 € (filtros) / 59 € (básica) / 119 € (profunda) | ? | Web en ES y EN, apartamentos turísticos, WhatsApp. Citado en el resumen de IA | No sale en el mapa |
 | **AC Benidorm** | acbenidorm.es | ? | ? | Dominio exacto, título «Limpieza de Aire Acondicionado Benidorm» | Habla de «desinfección AC» |
 | **Clean Airco** | clean-airco.com | Cuota de 14,95 €/mes (2 limpiezas al año) | ? | Una página por municipio (Benidorm, Altea, Calpe) que rankea en todos | Modelo de suscripción, no de servicio puntual |

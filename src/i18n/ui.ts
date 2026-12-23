@@ -15,7 +15,7 @@ const es = {
   "notFound.body":
     "Puede que la dirección esté mal escrita o que la página ya no exista. Desde aquí puedes seguir:",
   "notFound.home": "Ir al inicio",
-  "schema.serviceType": "Limpieza de aire acondicionado",
+  "schema.serviceType": "Limpieza y desinfección de aire acondicionado",
   "schema.offerCatalog": "Tarifa de limpieza de splits",
   "schema.paymentAccepted": "Efectivo, Bizum, transferencia bancaria",
 
@@ -247,7 +247,7 @@ const en = {
   "notFound.body":
     "The address may be mistyped or the page may no longer exist. You can carry on from here:",
   "notFound.home": "Go to the home page",
-  "schema.serviceType": "Air conditioner cleaning",
+  "schema.serviceType": "Air conditioner cleaning and disinfection",
   "schema.offerCatalog": "Split unit cleaning prices",
   "schema.paymentAccepted": "Cash, Bizum, bank transfer",
 

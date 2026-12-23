@@ -20,7 +20,7 @@ https://claude.ai/artifact/42fEX3FqJSe9igWi6w23ov
 | Huele mal | 5.900 | jul | `/aire-acondicionado-huele-mal/` (ampliar a pilar) |
 | No calienta / modo calor | 3.100 | dic–ene | nueva (primera) |
 | Spray limpiador | 1.400 | ago | nueva |
-| Alergia | 780 | jul | nueva (cuidado con claims) |
+| Alergia | 780 | jul | `/aire-acondicionado-alergia/` |
 | No sale agua | 700 | jul | nueva |
 | Moho / humedad | 490 + 550 | ago | nueva |
 | Unidad exterior gotea | 300 | ene y jul | nueva |

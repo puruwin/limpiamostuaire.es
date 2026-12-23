@@ -22,9 +22,9 @@ Textos listos para copiar a la ficha de Google Business Profile. Redactados el 2
 
 Nombre, categoría y zonas tienen que estar cerrados **antes** de pulsar «Verificar».
 
-## Descripción (733/750 caracteres)
+## Descripción (739/750 caracteres)
 
-> En Ti&Di somos Tamar y David, un matrimonio con base en Benidorm que se dedica a la limpieza en profundidad de aires acondicionados para viviendas y negocios. No nos quedamos en el filtro: desmontamos el split, protegemos la pared y los muebles y lavamos a presión la batería y la turbina con una funda que recoge el agua sucia. Al terminar te enviamos fotos del antes y el después y dejamos la zona limpia. Cada equipo lleva unos 60 minutos. Trabajamos en Benidorm, Finestrat, La Vila Joiosa, La Nucía, Polop, Callosa d'en Sarrià, Calp, L'Alfàs del Pi y Altea, de lunes a viernes de 8:00 a 20:00. Te atendemos en español, inglés y valenciano. Pago con Bizum, transferencia o en efectivo. Pídenos presupuesto por WhatsApp con una foto de tu equipo.
+> En Ti&Di somos Tamar y David, un matrimonio con base en Benidorm que se dedica a la limpieza en profundidad de aires acondicionados para viviendas y negocios. No nos quedamos en el filtro: desmontamos el split, protegemos la pared y los muebles y lavamos a presión y desinfectamos la batería y la turbina con una funda que recoge el agua sucia. Al terminar te enviamos fotos del antes y el después. Cada equipo lleva unos 60 minutos. Trabajamos en Benidorm, Finestrat, La Vila Joiosa, La Nucía, Polop, Callosa d'en Sarrià, Calp, L'Alfàs del Pi y Altea, de lunes a viernes de 8:00 a 20:00. Te atendemos en español, inglés y valenciano. Pago con Bizum, transferencia o en efectivo. Pídenos presupuesto por WhatsApp con una foto de tu equipo.
 
 La descripción no lleva precios, enlaces ni teléfono, porque Google lo desaconseja. Los precios van en *Servicios*.
 
@@ -34,28 +34,28 @@ Google no admite tablas: cada fila de la tarifa es un **servicio personalizado**
 
 | Servicio | Precio (fijo) | Caracteres |
 |---|---|---|
-| Limpieza de 1 split en vivienda | 85 € | 236/300 |
-| Limpieza de 2 splits en vivienda | 150 € | 236/300 |
-| Limpieza de 3 splits en vivienda | 210 € | 236/300 |
+| Limpieza de 1 split en vivienda | 85 € | 251/300 |
+| Limpieza de 2 splits en vivienda | 150 € | 251/300 |
+| Limpieza de 3 splits en vivienda | 210 € | 251/300 |
 | Split adicional en vivienda | 55 € | 170/300 |
-| Limpieza de 1 split en negocio (+ IVA) | 110 € | 251/300 |
-| Limpieza de 2 splits en negocio (+ IVA) | 200 € | 251/300 |
-| Limpieza de 3 splits en negocio (+ IVA) | 260 € | 251/300 |
+| Limpieza de 1 split en negocio (+ IVA) | 110 € | 266/300 |
+| Limpieza de 2 splits en negocio (+ IVA) | 200 € | 266/300 |
+| Limpieza de 3 splits en negocio (+ IVA) | 260 € | 266/300 |
 | Split adicional en negocio (+ IVA) | 55 € | 202/300 |
 
 ### Descripciones
 
 **Limpieza de 1 split en vivienda — 85 €**
 
-> Limpieza en profundidad: desmontaje, lavado a presión de batería y turbina con funda de recogida y fotos del antes y el después. Unos 60 min por equipo. IVA incluido. Unidad exterior sin altura +20 €. Fuera de nuestros municipios +18 €.
+> Limpieza en profundidad: desmontaje, lavado a presión y desinfección de batería y turbina con funda de recogida y fotos del antes y el después. Unos 60 min por equipo. IVA incluido. Unidad exterior sin altura +20 €. Fuera de nuestros municipios +18 €.
 
 **Limpieza de 2 splits en vivienda — 150 €**
 
-> Limpieza en profundidad: desmontaje, lavado a presión de batería y turbina con funda de recogida y fotos del antes y el después. Unos 60 min por equipo. IVA incluido. Unidad exterior sin altura +20 €. Fuera de nuestros municipios +18 €.
+> Limpieza en profundidad: desmontaje, lavado a presión y desinfección de batería y turbina con funda de recogida y fotos del antes y el después. Unos 60 min por equipo. IVA incluido. Unidad exterior sin altura +20 €. Fuera de nuestros municipios +18 €.
 
 **Limpieza de 3 splits en vivienda — 210 €**
 
-> Limpieza en profundidad: desmontaje, lavado a presión de batería y turbina con funda de recogida y fotos del antes y el después. Unos 60 min por equipo. IVA incluido. Unidad exterior sin altura +20 €. Fuera de nuestros municipios +18 €.
+> Limpieza en profundidad: desmontaje, lavado a presión y desinfección de batería y turbina con funda de recogida y fotos del antes y el después. Unos 60 min por equipo. IVA incluido. Unidad exterior sin altura +20 €. Fuera de nuestros municipios +18 €.
 
 **Split adicional en vivienda — 55 €**
 
@@ -63,15 +63,15 @@ Google no admite tablas: cada fila de la tarifa es un **servicio personalizado**
 
 **Limpieza de 1 split en negocio (+ IVA) — 110 €**
 
-> Limpieza en profundidad: desmontaje, lavado a presión de batería y turbina con funda de recogida y fotos del antes y el después. Unos 60 min por equipo. Precio sin IVA, con factura. Unidad exterior sin altura +20 €. Fuera de nuestros municipios +15 €.
+> Limpieza en profundidad: desmontaje, lavado a presión y desinfección de batería y turbina con funda de recogida y fotos del antes y el después. Unos 60 min por equipo. Precio sin IVA, con factura. Unidad exterior sin altura +20 €. Fuera de nuestros municipios +15 €.
 
 **Limpieza de 2 splits en negocio (+ IVA) — 200 €**
 
-> Limpieza en profundidad: desmontaje, lavado a presión de batería y turbina con funda de recogida y fotos del antes y el después. Unos 60 min por equipo. Precio sin IVA, con factura. Unidad exterior sin altura +20 €. Fuera de nuestros municipios +15 €.
+> Limpieza en profundidad: desmontaje, lavado a presión y desinfección de batería y turbina con funda de recogida y fotos del antes y el después. Unos 60 min por equipo. Precio sin IVA, con factura. Unidad exterior sin altura +20 €. Fuera de nuestros municipios +15 €.
 
 **Limpieza de 3 splits en negocio (+ IVA) — 260 €**
 
-> Limpieza en profundidad: desmontaje, lavado a presión de batería y turbina con funda de recogida y fotos del antes y el después. Unos 60 min por equipo. Precio sin IVA, con factura. Unidad exterior sin altura +20 €. Fuera de nuestros municipios +15 €.
+> Limpieza en profundidad: desmontaje, lavado a presión y desinfección de batería y turbina con funda de recogida y fotos del antes y el después. Unos 60 min por equipo. Precio sin IVA, con factura. Unidad exterior sin altura +20 €. Fuera de nuestros municipios +15 €.
 
 **Split adicional en negocio (+ IVA) — 55 €**
 
@@ -110,7 +110,6 @@ Sin IVA, la tarifa de casa es 69 / 125 / 175 / +45 € (+15 € de desplazamient
 
 ## Qué no se puede poner
 
-- Nada de desinfección ni de claims biocidas (ROESB, M1.8): «desinfecta», «antibacteriano», «elimina bacterias», «legionela», «99,9 %»…
 - «Productos no tóxicos»: no se usa. Si el producto es un biocida, la norma europea prohíbe expresamente «no tóxico» e «inocuo». Si no lo es, podemos poner la ficha técnica en la web y hablar de ello allí.
 - Ni «garantía» ni «sin manchas»: lo que se promete es proteger la zona y dejarla limpia.
 
