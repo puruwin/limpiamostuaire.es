@@ -3,6 +3,7 @@ import portada from "../assets/fotos/portada.jpg";
 import revision from "../assets/fotos/revision.jpg";
 import cepillado from "../assets/fotos/cepillado.jpg";
 import escalera from "../assets/fotos/escalera.jpg";
+import salidaAncha from "../assets/fotos/salida-aire-ancha.jpg";
 import filtrosComparados from "../assets/fotos/filtros-comparados.jpg";
 import salidaMoho from "../assets/fotos/salida-aire-moho.jpg";
 import cuboAgua from "../assets/fotos/cubo-agua-sucia.jpg";
@@ -44,6 +45,14 @@ export const fotos = {
     alt: {
       es: "David, de Ti&Di, limpiando un split desde la escalera con la funda de protección puesta",
       en: "David from Ti&Di cleaning a split unit from the ladder with the protective cover fitted",
+    },
+  },
+  "turbina-tapada": {
+    src: salidaAncha,
+    entera: true,
+    alt: {
+      es: "Salida de aire de un split vista desde abajo: detrás de la lama, las palas de la turbina cubiertas por una capa gruesa de suciedad",
+      en: "Air outlet of a split unit seen from below: behind the louvre, the fan blades covered in a thick layer of dirt",
     },
   },
   "filtros-sucios": {
