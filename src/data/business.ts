@@ -27,6 +27,19 @@ export const business = {
   country: "ES",
   /** Enlace para compartir de la ficha (sameAs del LocalBusiness). */
   googleBusinessUrl: "https://share.google/W0LGnOaaaB6GDUrih",
+  /** Perfiles de Ti&Di en redes: pie y sameAs de los datos estructurados. */
+  social: [
+    {
+      name: "Instagram",
+      icon: "instagram",
+      url: "https://www.instagram.com/tidi.limpieza/",
+    },
+    {
+      name: "Facebook",
+      icon: "facebook",
+      url: "https://www.facebook.com/profile.php?id=61598041116879",
+    },
+  ],
   areaServed: [
     "Benidorm",
     "Finestrat",

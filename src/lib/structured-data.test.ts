@@ -45,7 +45,9 @@ test("marca y operador enlazados, con los datos de business", () => {
   );
   assert.equal(tidi.address.addressLocality, business.locality);
   assert.equal(tidi.address.streetAddress, undefined);
-  assert.deepEqual(tidi.sameAs, [business.googleBusinessUrl]);
+  const social = business.social.map(({ url }) => url);
+  assert.deepEqual(org.sameAs, social);
+  assert.deepEqual(tidi.sameAs, [business.googleBusinessUrl, ...social]);
   assert.equal(tidi.openingHoursSpecification, undefined);
 });
 

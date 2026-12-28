@@ -51,6 +51,7 @@ const es = {
   "lang.en": "English",
 
   "footer.contact": "Contacto",
+  "footer.social": "Síguenos",
   "footer.areas": "Zonas",
   "footer.areasIntro": "Limpiamos aires acondicionados en",
   "footer.pages": "Servicios",
@@ -283,6 +284,7 @@ const en = {
   "lang.en": "English",
 
   "footer.contact": "Contact",
+  "footer.social": "Follow us",
   "footer.areas": "Areas",
   "footer.areasIntro": "We clean air conditioners in",
   "footer.pages": "Services",

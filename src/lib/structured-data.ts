@@ -73,6 +73,7 @@ export function buildGraph({
     "@type": "City",
     name,
   }));
+  const socialUrls = business.social.map(({ url }) => url);
   const withCrumbs = breadcrumbs.length >= 2;
 
   const graph: Node[] = [
@@ -112,6 +113,7 @@ export function buildGraph({
       },
       email: business.email,
       telephone: business.phone.e164,
+      sameAs: socialUrls,
     },
     {
       "@type": "LocalBusiness",
@@ -132,7 +134,7 @@ export function buildGraph({
       },
       areaServed,
       paymentAccepted: t("schema.paymentAccepted"),
-      sameAs: [business.googleBusinessUrl],
+      sameAs: [business.googleBusinessUrl, ...socialUrls],
     },
   ];
 
