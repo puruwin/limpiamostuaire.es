@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import Pareja from "../../brand/tidi/pareja.svg";
 import { business, telHref } from "../data/business";
 import { operador } from "../data/operador";
@@ -113,6 +114,17 @@ const linkClass =
       <p class="mt-2">
         {`${t("footer.areasIntro")} ${business.areaServed.join(", ")}.`}
       </p>
+      <h2 class="mt-6 text-base font-bold">{t("footer.social")}</h2>
+      <ul class="mt-2 flex flex-wrap gap-x-6">
+        {business.social.map((red) => (
+          <li>
+            <a href={red.url} rel="me" class={`${linkClass} gap-2`}>
+              <Icon name={red.icon} />
+              <span translate="no">{red.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 
